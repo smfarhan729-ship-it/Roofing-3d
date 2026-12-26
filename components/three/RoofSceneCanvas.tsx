@@ -15,6 +15,7 @@ import { detectSoftwareWebGL, isWebGLAvailable } from './webglUtils';
 import { AtmosphericSky } from './AtmosphericSky';
 import { ArchitecturalHouse } from './ArchitecturalHouse';
 import { RainVFX } from './RainVFX';
+import { KingCrownMark } from '../KingLogo';
 import posterImage from '@/src/assets/images/architectural_house_poster_1796751543364.jpg';
 
 const _targetPos = new THREE.Vector3();
@@ -300,7 +301,7 @@ function StaticRoofFallback({ reason }: { reason: string }) {
   return (
     <div
       data-testid="webgl-fallback"
-      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0F172A]"
+      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#050505]"
     >
       <Image
         src={posterImage}
@@ -310,12 +311,13 @@ function StaticRoofFallback({ reason }: { reason: string }) {
         referrerPolicy="no-referrer"
         className="object-cover opacity-80"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/40 to-[#0F172A]/60" />
-      <div className="relative z-10 mx-4 max-w-md border border-white/15 bg-[#0F172A]/90 p-5 text-center">
-        <p className="text-sm font-medium text-[#F8FAFC]">
+      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-[#050505]/60" />
+      <div className="relative z-10 mx-4 max-w-md border border-[#D4AF5A]/30 bg-[#050505]/92 p-6 text-center shadow-2xl">
+        <KingCrownMark className="mx-auto mb-3 h-9 w-auto" />
+        <p className="text-sm font-semibold text-[#FFFFFF]">
           Interactive 3D Preview Paused ({reason})
         </p>
-        <p className="mt-1 text-xs text-[#94A3B8]">
+        <p className="mt-1 text-xs text-[#A3A3A3]">
           All material specifications, cost calculations, and inspection bookings remain fully active below.
         </p>
       </div>
@@ -387,16 +389,24 @@ export function RoofSceneCanvas() {
 
   if (!mounted) {
     return (
-      <div className="pointer-events-none relative h-full w-full touch-pan-y bg-[#0F172A]">
+      <div className="pointer-events-none relative h-full w-full touch-pan-y bg-[#050505]">
         <Image
           src={posterImage}
-          alt="Vanguard Roofing architectural residence preview"
+          alt="King of Roofing architectural residence preview"
           fill
           priority
           referrerPolicy="no-referrer"
           className="object-cover opacity-55"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/90 via-[#0F172A]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/92 via-[#050505]/45 to-transparent" />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="flex flex-col items-center gap-2 rounded-sm border border-[#D4AF5A]/25 bg-[#050505]/75 px-6 py-4 backdrop-blur-md">
+            <KingCrownMark className="h-10 w-auto animate-pulse" />
+            <span className="font-mono text-[10px] tracking-[0.28em] text-[#D4AF5A]">
+              KING OF ROOFING · 3D LAB
+            </span>
+          </div>
+        </div>
       </div>
     );
   }

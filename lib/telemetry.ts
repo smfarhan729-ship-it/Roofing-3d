@@ -17,7 +17,7 @@ export function captureException(error: unknown, context?: TelemetryContext): vo
     return;
   }
   if (process.env.NODE_ENV !== 'production') {
-    console.warn('[Vanguard Telemetry]', error, context ?? {});
+    console.warn('[King of Roofing Telemetry]', error, context ?? {});
   }
 }
 

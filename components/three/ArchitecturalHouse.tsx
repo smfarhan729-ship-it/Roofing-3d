@@ -964,10 +964,10 @@ export function ArchitecturalHouse({
                 aria-label={`Inspect layer ${layer.index}: ${layer.name}`}
                 aria-pressed={isSelected}
                 onClick={() => onSelectHotspot(layer.id)}
-                className={`pointer-events-auto group flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] ${
+                className={`pointer-events-auto group flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF5A] ${
                   isSelected
-                    ? 'scale-105 border-[#EA580C] bg-[#EA580C] text-white shadow-lg'
-                    : 'border-white/25 bg-[#0F172A]/92 text-[#F8FAFC] hover:scale-105 hover:border-[#EA580C]'
+                    ? 'scale-105 border-[#D4AF5A] bg-[#D4AF5A] font-semibold text-[#050505] shadow-[0_0_18px_rgba(212,175,90,0.45)]'
+                    : 'border-[#262626] bg-[#050505]/92 text-white hover:scale-105 hover:border-[#D4AF5A]'
                 }`}
               >
                 <span className="font-mono text-[11px] font-semibold tabular-nums">

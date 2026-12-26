@@ -129,13 +129,13 @@ function HolographicCertCard({
           ? `perspective(950px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translate3d(0, -4px, 0)`
           : undefined,
       }}
-      className={`scroll-reveal ${isVisible ? 'is-visible' : ''} group relative overflow-hidden rounded-sm border border-white/12 bg-[#111C31] p-6 text-[#F8FAFC] shadow-[0_18px_45px_rgba(2,6,23,0.45)] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-[#EA580C]/65 focus-visible:border-[#EA580C] focus-visible:outline-none sm:p-7`}
+      className={`scroll-reveal ${isVisible ? 'is-visible' : ''} group relative overflow-hidden rounded-sm border border-[#262626] bg-[#141414] p-6 text-[#FFFFFF] shadow-[0_18px_45px_rgba(0,0,0,0.45)] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-[#D4AF5A]/65 focus-visible:border-[#D4AF5A] focus-visible:outline-none sm:p-7`}
     >
       {/* Pointer-Reactive Specular Copper Metallic Foil Shimmer */}
       <div
         aria-hidden="true"
         style={{
-          background: `radial-gradient(380px circle at ${tilt.mx}% ${tilt.my}%, rgba(234, 88, 12, 0.24), rgba(253, 186, 116, 0.08) 38%, transparent 72%)`,
+          background: `radial-gradient(380px circle at ${tilt.mx}% ${tilt.my}%, rgba(212, 175, 90, 0.24), rgba(230, 199, 117, 0.08) 38%, transparent 72%)`,
           opacity: tilt.active ? 1 : 0.4,
         }}
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
@@ -156,7 +156,7 @@ function HolographicCertCard({
         <span
           aria-hidden="true"
           style={{ animationDelay: `${260 + index * 150}ms` }}
-          className="copper-sheen-entry pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#EA580C]/22 to-transparent"
+          className="copper-sheen-entry pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#D4AF5A]/22 to-transparent"
         />
       )}
 
@@ -175,7 +175,7 @@ function HolographicCertCard({
                 cy="46"
                 r={radius}
                 fill="none"
-                stroke="rgba(148, 163, 184, 0.18)"
+                stroke="rgba(163, 163, 163, 0.18)"
                 strokeWidth="5"
               />
               <circle
@@ -183,7 +183,7 @@ function HolographicCertCard({
                 cy="46"
                 r={radius}
                 fill="none"
-                stroke="#EA580C"
+                stroke="#D4AF5A"
                 strokeWidth="5"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
@@ -194,27 +194,27 @@ function HolographicCertCard({
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="font-mono text-base font-bold tracking-tight text-[#F8FAFC] tabular-nums">
+              <span className="font-mono text-base font-bold tracking-tight text-[#FFFFFF] tabular-nums">
                 {formattedMetric}
               </span>
             </div>
           </div>
 
           <div className="flex flex-col items-end text-right">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#EA580C]/40 bg-[#EA580C]/14 text-[#EA580C] transition-transform duration-300 group-hover:scale-110">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#D4AF5A]/40 bg-[#D4AF5A]/14 text-[#D4AF5A] transition-transform duration-300 group-hover:scale-110">
               <Icon className="h-5 w-5" aria-hidden="true" />
             </span>
-            <span className="mt-2 font-mono text-[11px] font-semibold tracking-wide text-[#FDBA74]">
+            <span className="mt-2 font-mono text-[11px] font-semibold tracking-wide text-[#E6C775]">
               {card.ringLabel}
             </span>
           </div>
         </div>
 
         {/* Title & Engineering Proof Copy */}
-        <div className="border-t border-white/10 pt-4">
-          <h4 className="font-display text-lg font-bold text-[#F8FAFC]">{card.title}</h4>
-          <p className="mt-0.5 font-mono text-xs text-[#CBD5E1]">{card.credential}</p>
-          <p className="mt-2.5 text-xs leading-relaxed text-[#94A3B8]">{card.detail}</p>
+        <div className="border-t border-[#262626] pt-4">
+          <h4 className="font-display text-lg font-bold text-[#FFFFFF]">{card.title}</h4>
+          <p className="mt-0.5 font-mono text-xs text-[#D4D4D4]">{card.credential}</p>
+          <p className="mt-2.5 text-xs leading-relaxed text-[#A3A3A3]">{card.detail}</p>
         </div>
       </div>
     </div>
@@ -228,7 +228,7 @@ export function KineticTrustSection() {
     <div
       ref={trustReveal.ref}
       aria-label="Engineering Credentials and Certified Warranties"
-      className="mt-20 overflow-hidden border-y border-white/10 bg-[#0B1120] py-16 text-[#F8FAFC] sm:py-20"
+      className="mt-20 overflow-hidden border-y border-[#262626] bg-[#050505] py-16 text-[#FFFFFF] sm:py-20"
     >
       {/* Full-Bleed Dual-Track Velocity Kinetic Marquee */}
       <div
@@ -241,12 +241,12 @@ export function KineticTrustSection() {
             <div key={dup} className="flex shrink-0 items-center">
               {MARQUEE_ROW_1.map((item) => (
                 <div key={`${dup}-${item}`} className="flex shrink-0 items-center">
-                  <span className="font-display px-5 text-2xl font-extrabold tracking-tight text-[#F8FAFC] sm:px-7 sm:text-4xl">
+                  <span className="font-display px-5 text-2xl font-extrabold tracking-tight text-[#FFFFFF] sm:px-7 sm:text-4xl">
                     {item}
                   </span>
                   <span
                     aria-hidden="true"
-                    className="inline-block h-2 w-2 rotate-45 bg-[#EA580C]"
+                    className="inline-block h-2 w-2 rotate-45 bg-[#D4AF5A]"
                   />
                 </div>
               ))}
@@ -260,12 +260,12 @@ export function KineticTrustSection() {
             <div key={dup} className="flex shrink-0 items-center">
               {MARQUEE_ROW_2.map((item) => (
                 <div key={`${dup}-${item}`} className="flex shrink-0 items-center">
-                  <span className="font-mono px-5 text-sm font-semibold tracking-widest text-[#94A3B8] sm:px-7 sm:text-base">
+                  <span className="font-mono px-5 text-sm font-semibold tracking-widest text-[#A3A3A3] sm:px-7 sm:text-base">
                     {item}
                   </span>
                   <span
                     aria-hidden="true"
-                    className="text-xs font-bold text-[#EA580C]"
+                    className="text-xs font-bold text-[#D4AF5A]"
                   >
                     /
                   </span>
@@ -280,14 +280,14 @@ export function KineticTrustSection() {
       <div className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-[#EA580C]">
+            <p className="text-xs font-semibold tracking-wide text-[#D4AF5A]">
               Factory-Audited Credentials <span aria-hidden="true">·</span> Verified Field Telemetry
             </p>
-            <h3 className="font-display mt-1.5 text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl">
+            <h3 className="font-display mt-1.5 text-2xl font-bold tracking-tight text-[#FFFFFF] sm:text-3xl">
               Certified Structural Protection Backed in Writing
             </h3>
           </div>
-          <p className="font-mono text-xs text-[#94A3B8]">
+          <p className="font-mono text-xs text-[#A3A3A3]">
             NRCA Member · License #CO-RFG-88412 · $5M Insured
           </p>
         </div>

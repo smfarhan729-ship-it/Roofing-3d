@@ -155,7 +155,7 @@ export function ShowcaseReviewsSection() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-16 bg-[#F8FAFC] pt-20 pb-0 text-[#0F172A] sm:pt-28"
+      className="scroll-mt-16 bg-[#FFFFFF] pt-20 pb-0 text-[#050505] sm:pt-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Before / After Project Showcase Header */}
@@ -164,12 +164,12 @@ export function ShowcaseReviewsSection() {
           className={`scroll-reveal ${headerReveal.isVisible ? 'is-visible' : ''} flex flex-col justify-between gap-6 border-b border-slate-200 pb-8`}
         >
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wide text-[#EA580C]">
+            <p className="text-xs font-semibold tracking-wide text-[#D4AF5A]">
               Verified Field Installations <span aria-hidden="true">·</span> Before & After
             </p>
             <h2
               id="projects-heading"
-              className="font-display mt-2 text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl"
+              className="font-display mt-2 text-3xl font-bold tracking-tight text-[#050505] sm:text-4xl"
             >
               Storm Damage Transformed Into Architectural Armor
             </h2>
@@ -196,8 +196,8 @@ export function ShowcaseReviewsSection() {
                   }}
                   className={`rounded-sm px-3.5 py-2.5 text-left text-xs font-semibold transition-all duration-200 sm:text-center ${
                     isSelected
-                      ? 'bg-[#0F172A] text-[#F8FAFC] shadow-sm ring-1 ring-[#EA580C]/40'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F172A]'
+                      ? 'bg-[#050505] text-[#FFFFFF] shadow-sm ring-1 ring-[#D4AF5A]/40'
+                      : 'text-slate-600 hover:bg-slate-50 hover:text-[#050505]'
                   }`}
                 >
                   {item.tabLabel}
@@ -237,7 +237,7 @@ export function ShowcaseReviewsSection() {
               setIsDragging(false);
             }}
             style={{ touchAction: 'pan-y' }}
-            className="relative aspect-[16/9] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden bg-[#0F172A]"
+            className="relative aspect-[16/9] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden bg-[#050505]"
           >
             {/* AFTER IMAGE (Full Background) */}
             <Image
@@ -268,24 +268,24 @@ export function ShowcaseReviewsSection() {
             </div>
 
             {/* Scrimmed Corner Labels */}
-            <span className="pointer-events-none absolute top-4 left-4 rounded-sm bg-[#0F172A]/88 px-3 py-1 text-xs font-semibold text-[#F8FAFC]">
+            <span className="pointer-events-none absolute top-4 left-4 rounded-sm bg-[#050505]/88 px-3 py-1 text-xs font-semibold text-[#FFFFFF]">
               Before · Storm & Weather Wear
             </span>
-            <span className="pointer-events-none absolute top-4 right-4 rounded-sm bg-[#EA580C]/92 px-3 py-1 text-xs font-semibold text-white">
-              After · Vanguard 5-Layer System
+            <span className="pointer-events-none absolute top-4 right-4 rounded-sm bg-[#D4AF5A]/95 px-3 py-1 text-xs font-bold text-[#050505]">
+              After · King of Roofing 5-Layer System
             </span>
 
-            {/* Glowing Copper-Accented Vertical Divider & Tactile Drag Handle */}
+            {/* Glowing Gold-Accented Vertical Divider & Tactile Drag Handle */}
             <div
               aria-hidden="true"
               style={{ left: `${sliderPercent}%` }}
-              className="pointer-events-none absolute top-0 bottom-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_16px_rgba(234,88,12,0.85)]"
+              className="pointer-events-none absolute top-0 bottom-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_16px_rgba(212,175,90,0.85)]"
             >
               <div
-                className={`absolute top-1/2 left-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#EA580C] text-white shadow-[0_0_24px_rgba(234,88,12,0.75)] transition-transform duration-150 ${
+                className={`absolute top-1/2 left-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#D4AF5A] text-[#050505] shadow-[0_0_24px_rgba(212,175,90,0.75)] transition-transform duration-150 ${
                   isDragging
-                    ? 'scale-115 ring-4 ring-[#EA580C]/45'
-                    : 'scale-100 ring-4 ring-[#EA580C]/25'
+                    ? 'scale-115 ring-4 ring-[#D4AF5A]/45'
+                    : 'scale-100 ring-4 ring-[#D4AF5A]/25'
                 }`}
               >
                 <MoveHorizontal className="h-5 w-5" />
@@ -317,23 +317,23 @@ export function ShowcaseReviewsSection() {
           >
             <div>
               <p className="text-xs text-slate-500">Project Location</p>
-              <p className="font-display mt-0.5 text-sm font-semibold text-[#0F172A]">
+              <p className="font-display mt-0.5 text-sm font-semibold text-[#050505]">
                 {project.title} · {project.location}
               </p>
             </div>
             <div>
               <p className="text-xs text-slate-500">System Installed</p>
-              <p className="mt-0.5 text-sm font-semibold text-[#0F172A]">{project.system}</p>
+              <p className="mt-0.5 text-sm font-semibold text-[#050505]">{project.system}</p>
             </div>
             <div>
               <p className="text-xs text-slate-500">Footprint & Completion</p>
-              <p className="font-mono mt-0.5 text-sm font-semibold text-[#0F172A] tabular-nums">
+              <p className="font-mono mt-0.5 text-sm font-semibold text-[#050505] tabular-nums">
                 {project.area} · {project.duration}
               </p>
             </div>
             <div>
               <p className="text-xs text-slate-500">Measured Outcome</p>
-              <p className="mt-0.5 text-sm font-semibold text-[#EA580C]">{project.outcome}</p>
+              <p className="mt-0.5 text-sm font-semibold text-[#D4AF5A]">{project.outcome}</p>
             </div>
           </div>
         </div>

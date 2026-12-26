@@ -12,6 +12,7 @@ import {
 import { useRoofStore, type BookingReceipt } from '@/store/useRoofStore';
 import { trackEvent } from '@/lib/telemetry';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { KingCrownMark } from './KingLogo';
 
 const SERVICE_OPTIONS = [
   'Full Roof Replacement',
@@ -171,20 +172,23 @@ export function InspectionBookingForm({
         {/* Printer Slot Top Hairline */}
         <div
           aria-hidden="true"
-          className="mx-auto mb-1 h-1.5 w-11/12 rounded-full bg-[#020617] shadow-inner ring-1 ring-white/10"
+          className="mx-auto mb-1 h-1.5 w-11/12 rounded-full bg-[#050505] shadow-inner ring-1 ring-white/10"
         />
 
         {/* Laser-Etched Architectural Work-Order Pass */}
-        <div className="receipt-printer-slide relative overflow-hidden rounded-sm border border-[#EA580C]/45 bg-[#09101E] text-[#F8FAFC] shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+        <div className="receipt-printer-slide relative overflow-hidden rounded-sm border border-[#D4AF5A]/45 bg-[#0E0E0E] text-[#FFFFFF] shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
           {/* Top Laser-Etched Header Band */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-white/15 bg-[#0E182D] px-6 py-4">
-            <div>
-              <p className="font-mono text-[10px] font-semibold tracking-widest text-[#EA580C]">
-                VANGUARD ARCHITECTURAL WORK-ORDER PASS
-              </p>
-              <p className="mt-0.5 text-xs text-[#94A3B8]">
-                42-Point Structural & FLIR Thermal Dispatch
-              </p>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-[#262626] bg-[#141414] px-6 py-4">
+            <div className="flex items-center gap-3">
+              <KingCrownMark className="h-7 w-auto shrink-0" />
+              <div>
+                <p className="font-mono text-[10px] font-semibold tracking-widest text-[#D4AF5A]">
+                  KING OF ROOFING · WORK-ORDER PASS
+                </p>
+                <p className="mt-0.5 text-xs text-[#A3A3A3]">
+                  42-Point Structural & FLIR Thermal Dispatch
+                </p>
+              </div>
             </div>
             <span className="appointment-badge-pulse inline-flex items-center gap-2 rounded-sm border border-emerald-400/45 bg-emerald-500/12 px-3 py-1 font-mono text-[11px] font-bold text-emerald-300 tabular-nums">
               <span className="dispatch-online-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -195,11 +199,11 @@ export function InspectionBookingForm({
           {/* Perforated Side Notches */}
           <span
             aria-hidden="true"
-            className="absolute top-[66px] -left-2.5 h-5 w-5 rounded-full border border-white/15 bg-[#111A2E]"
+            className="absolute top-[66px] -left-2.5 h-5 w-5 rounded-full border border-[#262626] bg-[#141414]"
           />
           <span
             aria-hidden="true"
-            className="absolute top-[66px] -right-2.5 h-5 w-5 rounded-full border border-white/15 bg-[#111A2E]"
+            className="absolute top-[66px] -right-2.5 h-5 w-5 rounded-full border border-[#262626] bg-[#141414]"
           />
 
           <div className="p-6 sm:p-7">
@@ -232,12 +236,12 @@ export function InspectionBookingForm({
                 </svg>
               </div>
               <div>
-                <h3 className="font-display text-xl font-bold text-[#F8FAFC]">
+                <h3 className="font-display text-xl font-bold text-[#FFFFFF]">
                   Inspection Crew & Drone Unit Locked
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#CBD5E1]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#D4D4D4]">
                   Thank you, <strong className="text-white">{localReceipt.fullName}</strong>. A
-                  senior Vanguard project engineer will confirm your arrival window for{' '}
+                  senior King of Roofing project engineer will confirm your arrival window for{' '}
                   <span className="font-mono font-semibold text-white tabular-nums">
                     {localReceipt.preferredDate}
                   </span>{' '}
@@ -247,27 +251,27 @@ export function InspectionBookingForm({
             </div>
 
             {/* Laser-Etched Spec Table */}
-            <div className="mt-6 space-y-2.5 border-y border-dashed border-white/15 py-4 text-xs text-[#CBD5E1]">
+            <div className="mt-6 space-y-2.5 border-y border-dashed border-[#262626] py-4 text-xs text-[#D4D4D4]">
               <div className="flex justify-between gap-4">
-                <span className="text-[#94A3B8]">Dispatch Reference</span>
+                <span className="text-[#A3A3A3]">Dispatch Reference</span>
                 <span className="font-mono font-bold text-white tabular-nums">
                   {localReceipt.referenceId}
                 </span>
               </div>
               <div className="flex justify-between gap-4">
-                <span className="text-[#94A3B8]">Service Assigned</span>
+                <span className="text-[#A3A3A3]">Service Assigned</span>
                 <span className="font-medium text-white">{localReceipt.serviceNeeded}</span>
               </div>
               <div className="flex justify-between gap-4">
-                <span className="text-[#94A3B8]">Scheduled Date</span>
+                <span className="text-[#A3A3A3]">Scheduled Date</span>
                 <span className="font-mono font-semibold text-emerald-300 tabular-nums">
                   {localReceipt.preferredDate}
                 </span>
               </div>
               {localReceipt.estimateSummary && (
-                <div className="flex flex-col gap-1 border-t border-white/10 pt-2.5">
-                  <span className="text-[#94A3B8]">Attached Estimator Specification</span>
-                  <span className="font-mono text-[11px] text-[#EA580C]">
+                <div className="flex flex-col gap-1 border-t border-[#262626] pt-2.5">
+                  <span className="text-[#A3A3A3]">Attached Estimator Specification</span>
+                  <span className="font-mono text-[11px] text-[#D4AF5A]">
                     {localReceipt.estimateSummary}
                   </span>
                 </div>
@@ -293,7 +297,7 @@ export function InspectionBookingForm({
                     estimateSummary: liveEstimateSummary,
                   });
                 }}
-                className="rounded-sm border border-white/20 px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#EA580C] hover:text-[#EA580C]"
+                className="rounded-sm border border-white/20 px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-[#D4AF5A] hover:text-[#D4AF5A]"
               >
                 Schedule Another Property
               </button>
@@ -347,38 +351,38 @@ export function InspectionBookingForm({
         data-testid={`${idPrefix}-estimate-summary-badge`}
         className={`estimate-badge-slide-in rounded-sm border p-4 transition-colors ${
           lockedEstimate
-            ? 'border-[#EA580C] bg-[#EA580C]/14 shadow-[0_0_24px_rgba(234,88,12,0.22)]'
-            : 'border-[#EA580C]/40 bg-[#EA580C]/10'
+            ? 'border-[#D4AF5A] bg-[#D4AF5A]/14 shadow-[0_0_24px_rgba(212,175,90,0.22)]'
+            : 'border-[#D4AF5A]/40 bg-[#D4AF5A]/10'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#F8FAFC]">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#FFFFFF]">
             {lockedEstimate ? (
-              <Lock className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+              <Lock className="h-3.5 w-3.5 text-[#D4AF5A]" aria-hidden="true" />
             ) : (
-              <FileText className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+              <FileText className="h-3.5 w-3.5 text-[#D4AF5A]" aria-hidden="true" />
             )}
             <span>Attached Roof Estimate Summary</span>
           </div>
-          <span className="font-mono text-xs font-bold text-[#EA580C] tabular-nums">
+          <span className="font-mono text-xs font-bold text-[#D4AF5A] tabular-nums">
             {priceRangeDisplay}
           </span>
         </div>
 
-        <div className="mt-2.5 grid grid-cols-3 gap-2 border-t border-white/10 pt-2.5 text-[11px]">
+        <div className="mt-2.5 grid grid-cols-3 gap-2 border-t border-[#262626] pt-2.5 text-[11px]">
           <div>
-            <span className="block text-[10px] text-[#94A3B8]">Roof Area</span>
-            <span className="font-mono font-semibold text-[#F8FAFC] tabular-nums">
+            <span className="block text-[10px] text-[#A3A3A3]">Roof Area</span>
+            <span className="font-mono font-semibold text-[#FFFFFF] tabular-nums">
               {activeEstimate.input.areaSqFt.toLocaleString()} sq. ft.
             </span>
           </div>
           <div>
-            <span className="block text-[10px] text-[#94A3B8]">Roof Pitch</span>
-            <span className="font-mono font-semibold text-[#F8FAFC]">{pitchDisplay}</span>
+            <span className="block text-[10px] text-[#A3A3A3]">Roof Pitch</span>
+            <span className="font-mono font-semibold text-[#FFFFFF]">{pitchDisplay}</span>
           </div>
           <div>
-            <span className="block text-[10px] text-[#94A3B8]">Material</span>
-            <span className="font-semibold text-[#F8FAFC]">{materialDisplay}</span>
+            <span className="block text-[10px] text-[#A3A3A3]">Material</span>
+            <span className="font-semibold text-[#FFFFFF]">{materialDisplay}</span>
           </div>
         </div>
 
@@ -401,7 +405,7 @@ export function InspectionBookingForm({
         <div className="group">
           <label
             htmlFor={`${idPrefix}-fullName`}
-            className="block text-xs font-medium text-[#CBD5E1] transition-colors group-focus-within:text-[#EA580C]"
+            className="block text-xs font-medium text-[#D4D4D4] transition-colors group-focus-within:text-[#D4AF5A]"
           >
             Full Name *
           </label>
@@ -413,7 +417,7 @@ export function InspectionBookingForm({
             data-testid={`${idPrefix}-input-name`}
             aria-invalid={Boolean(errors.fullName)}
             {...register('fullName')}
-            className="mt-1.5 w-full rounded-sm border border-white/15 bg-[#09101E] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-all duration-200 focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/25 focus:shadow-[0_0_16px_rgba(234,88,12,0.18)] focus:outline-none"
+            className="mt-1.5 w-full rounded-sm border border-[#262626] bg-[#0E0E0E] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-slate-500 transition-all duration-200 focus:border-[#D4AF5A] focus:ring-2 focus:ring-[#D4AF5A]/25 focus:shadow-[0_0_16px_rgba(212,175,90,0.18)] focus:outline-none"
           />
           {errors.fullName && (
             <p role="alert" className="mt-1 text-xs text-red-400">
@@ -425,7 +429,7 @@ export function InspectionBookingForm({
         <div className="group">
           <label
             htmlFor={`${idPrefix}-phone`}
-            className="block text-xs font-medium text-[#CBD5E1] transition-colors group-focus-within:text-[#EA580C]"
+            className="block text-xs font-medium text-[#D4D4D4] transition-colors group-focus-within:text-[#D4AF5A]"
           >
             Phone Number *
           </label>
@@ -437,7 +441,7 @@ export function InspectionBookingForm({
             data-testid={`${idPrefix}-input-phone`}
             aria-invalid={Boolean(errors.phone)}
             {...register('phone')}
-            className="mt-1.5 w-full rounded-sm border border-white/15 bg-[#09101E] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-all duration-200 focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/25 focus:shadow-[0_0_16px_rgba(234,88,12,0.18)] focus:outline-none"
+            className="mt-1.5 w-full rounded-sm border border-[#262626] bg-[#0E0E0E] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-slate-500 transition-all duration-200 focus:border-[#D4AF5A] focus:ring-2 focus:ring-[#D4AF5A]/25 focus:shadow-[0_0_16px_rgba(212,175,90,0.18)] focus:outline-none"
           />
           {errors.phone && (
             <p role="alert" className="mt-1 text-xs text-red-400">
@@ -451,7 +455,7 @@ export function InspectionBookingForm({
         <div className="group">
           <label
             htmlFor={`${idPrefix}-email`}
-            className="block text-xs font-medium text-[#CBD5E1] transition-colors group-focus-within:text-[#EA580C]"
+            className="block text-xs font-medium text-[#D4D4D4] transition-colors group-focus-within:text-[#D4AF5A]"
           >
             Email Address *
           </label>
@@ -463,7 +467,7 @@ export function InspectionBookingForm({
             data-testid={`${idPrefix}-input-email`}
             aria-invalid={Boolean(errors.email)}
             {...register('email')}
-            className="mt-1.5 w-full rounded-sm border border-white/15 bg-[#09101E] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-all duration-200 focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/25 focus:shadow-[0_0_16px_rgba(234,88,12,0.18)] focus:outline-none"
+            className="mt-1.5 w-full rounded-sm border border-[#262626] bg-[#0E0E0E] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-slate-500 transition-all duration-200 focus:border-[#D4AF5A] focus:ring-2 focus:ring-[#D4AF5A]/25 focus:shadow-[0_0_16px_rgba(212,175,90,0.18)] focus:outline-none"
           />
           {errors.email && (
             <p role="alert" className="mt-1 text-xs text-red-400">
@@ -475,7 +479,7 @@ export function InspectionBookingForm({
         <div className="group">
           <label
             htmlFor={`${idPrefix}-preferredDate`}
-            className="block text-xs font-medium text-[#CBD5E1] transition-colors group-focus-within:text-[#EA580C]"
+            className="block text-xs font-medium text-[#D4D4D4] transition-colors group-focus-within:text-[#D4AF5A]"
           >
             Preferred Inspection Date *
           </label>
@@ -485,7 +489,7 @@ export function InspectionBookingForm({
             data-testid={`${idPrefix}-input-date`}
             aria-invalid={Boolean(errors.preferredDate)}
             {...register('preferredDate')}
-            className="mt-1.5 w-full rounded-sm border border-white/15 bg-[#09101E] px-3.5 py-2.5 font-mono text-sm text-[#F8FAFC] transition-all duration-200 focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/25 focus:shadow-[0_0_16px_rgba(234,88,12,0.18)] focus:outline-none"
+            className="mt-1.5 w-full rounded-sm border border-[#262626] bg-[#0E0E0E] px-3.5 py-2.5 font-mono text-sm text-[#FFFFFF] transition-all duration-200 focus:border-[#D4AF5A] focus:ring-2 focus:ring-[#D4AF5A]/25 focus:shadow-[0_0_16px_rgba(212,175,90,0.18)] focus:outline-none"
           />
           {errors.preferredDate && (
             <p role="alert" className="mt-1 text-xs text-red-400">
@@ -498,7 +502,7 @@ export function InspectionBookingForm({
       <div className="group">
         <label
           htmlFor={`${idPrefix}-address`}
-          className="block text-xs font-medium text-[#CBD5E1] transition-colors group-focus-within:text-[#EA580C]"
+          className="block text-xs font-medium text-[#D4D4D4] transition-colors group-focus-within:text-[#D4AF5A]"
         >
           Property Street Address & ZIP Code *
         </label>
@@ -510,7 +514,7 @@ export function InspectionBookingForm({
           data-testid={`${idPrefix}-input-address`}
           aria-invalid={Boolean(errors.address)}
           {...register('address')}
-          className="mt-1.5 w-full rounded-sm border border-white/15 bg-[#09101E] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-all duration-200 focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/25 focus:shadow-[0_0_16px_rgba(234,88,12,0.18)] focus:outline-none"
+          className="mt-1.5 w-full rounded-sm border border-[#262626] bg-[#0E0E0E] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-slate-500 transition-all duration-200 focus:border-[#D4AF5A] focus:ring-2 focus:ring-[#D4AF5A]/25 focus:shadow-[0_0_16px_rgba(212,175,90,0.18)] focus:outline-none"
         />
         {errors.address && (
           <p role="alert" className="mt-1 text-xs text-red-400">
@@ -522,7 +526,7 @@ export function InspectionBookingForm({
       <div className="group">
         <label
           htmlFor={`${idPrefix}-serviceNeeded`}
-          className="block text-xs font-medium text-[#CBD5E1] transition-colors group-focus-within:text-[#EA580C]"
+          className="block text-xs font-medium text-[#D4D4D4] transition-colors group-focus-within:text-[#D4AF5A]"
         >
           Service Needed *
         </label>
@@ -531,7 +535,7 @@ export function InspectionBookingForm({
           data-testid={`${idPrefix}-input-service`}
           aria-invalid={Boolean(errors.serviceNeeded)}
           {...register('serviceNeeded')}
-          className="mt-1.5 w-full rounded-sm border border-white/15 bg-[#09101E] px-3.5 py-2.5 text-sm text-[#F8FAFC] transition-all duration-200 focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/25 focus:shadow-[0_0_16px_rgba(234,88,12,0.18)] focus:outline-none"
+          className="mt-1.5 w-full rounded-sm border border-[#262626] bg-[#0E0E0E] px-3.5 py-2.5 text-sm text-[#FFFFFF] transition-all duration-200 focus:border-[#D4AF5A] focus:ring-2 focus:ring-[#D4AF5A]/25 focus:shadow-[0_0_16px_rgba(212,175,90,0.18)] focus:outline-none"
         >
           {SERVICE_OPTIONS.map((opt) => (
             <option key={opt} value={opt}>
@@ -557,7 +561,7 @@ export function InspectionBookingForm({
             transform: `translate3d(${magnet.x}px, ${magnet.y}px, 0)`,
             transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
-          className="relative overflow-hidden rounded-sm p-[1.5px] shadow-[0_12px_32px_rgba(234,88,12,0.3)]"
+          className="relative overflow-hidden rounded-sm p-[1.5px] shadow-[0_12px_32px_rgba(212,175,90,0.3)]"
         >
           {/* Rotating Conic Copper Beam Border */}
           <span aria-hidden="true" className="conic-beam-spinner pointer-events-none" />
@@ -566,7 +570,7 @@ export function InspectionBookingForm({
             type="submit"
             data-testid={`${idPrefix}-submit-btn`}
             disabled={submitting}
-            className="relative z-10 flex w-full items-center justify-center gap-2 overflow-hidden rounded-[2px] bg-[#EA580C] px-5 py-3.5 text-sm font-bold tracking-wide text-white transition-colors duration-200 hover:bg-[#D94E08] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8FAFC] disabled:opacity-90"
+            className="relative z-10 flex w-full items-center justify-center gap-2 overflow-hidden rounded-[2px] bg-[#D4AF5A] px-5 py-3.5 text-sm font-bold tracking-wide text-[#050505] transition-colors duration-200 hover:bg-[#E6C775] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF] disabled:opacity-90"
           >
             {submitting ? (
               <>
@@ -586,8 +590,8 @@ export function InspectionBookingForm({
           </button>
         </div>
 
-        <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px] text-[#94A3B8]">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+        <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px] text-[#A3A3A3]">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#D4AF5A]" aria-hidden="true" />
           <span>Zero obligation · 42-point digital photo & FLIR moisture report included</span>
         </p>
       </div>

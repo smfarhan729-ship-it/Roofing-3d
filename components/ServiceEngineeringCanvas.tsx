@@ -90,16 +90,16 @@ export function ServiceEngineeringCanvas({
         height * 0.48,
         Math.max(width, height) * 0.72,
       );
-      bgGrad.addColorStop(0, '#13203B');
-      bgGrad.addColorStop(0.6, '#0B1325');
-      bgGrad.addColorStop(1, '#070C17');
+      bgGrad.addColorStop(0, '#161616');
+      bgGrad.addColorStop(0.6, '#0A0A0A');
+      bgGrad.addColorStop(1, '#050505');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
       // Subtle architectural blueprint grid
       const step = width < 520 ? 32 : 42;
       const offsetX = (prog * 64) % step;
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.075)';
+      ctx.strokeStyle = 'rgba(163, 163, 163, 0.075)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = -offsetX; x < width; x += step) {
@@ -116,7 +116,7 @@ export function ServiceEngineeringCanvas({
       const laserX = ((t * 48 + prog * width * 0.8) % (width - 40)) + 20;
       const laserY = ((t * 32 + prog * height * 0.6) % (height - 40)) + 20;
 
-      ctx.strokeStyle = 'rgba(234, 88, 12, 0.35)';
+      ctx.strokeStyle = 'rgba(212, 175, 90, 0.35)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(laserX, 0);
@@ -125,7 +125,7 @@ export function ServiceEngineeringCanvas({
       ctx.lineTo(12, laserY);
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(234, 88, 12, 0.65)';
+      ctx.fillStyle = 'rgba(212, 175, 90, 0.65)';
       ctx.beginPath();
       ctx.arc(laserX, 12, 2, 0, Math.PI * 2);
       ctx.arc(12, laserY, 2, 0, Math.PI * 2);
@@ -197,7 +197,7 @@ export function ServiceEngineeringCanvas({
         // Standing-seam raised metal ribs on top weather armor layer
         if (seams) {
           ctx.setLineDash([]);
-          ctx.strokeStyle = 'rgba(248, 250, 252, 0.45)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
           ctx.lineWidth = 1.25;
           for (let i = -3; i <= 3; i++) {
             const f = i / 4;
@@ -209,13 +209,13 @@ export function ServiceEngineeringCanvas({
             ctx.stroke();
             // Highlight center ridge
             if (i === 0) {
-              ctx.strokeStyle = '#EA580C';
+              ctx.strokeStyle = '#D4AF5A';
               ctx.lineWidth = 2;
               ctx.beginPath();
               ctx.moveTo(sx - w * 0.5, sy + h * 0.5);
               ctx.lineTo(sx + w * 0.5, sy + h * 0.5);
               ctx.stroke();
-              ctx.strokeStyle = 'rgba(248, 250, 252, 0.35)';
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
               ctx.lineWidth = 1.1;
             }
           }
@@ -226,20 +226,20 @@ export function ServiceEngineeringCanvas({
         if (width > 360) {
           const lx = cx + w * 0.88;
           const ly = y + 2;
-          ctx.strokeStyle = 'rgba(234, 88, 12, 0.65)';
+          ctx.strokeStyle = 'rgba(212, 175, 90, 0.65)';
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(lx, ly);
           ctx.lineTo(lx + 24 * scale, ly);
           ctx.stroke();
 
-          ctx.fillStyle = '#EA580C';
+          ctx.fillStyle = '#D4AF5A';
           ctx.beginPath();
           ctx.arc(lx, ly, 2.5, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.font = `600 ${Math.max(9, Math.round(10 * scale))}px ui-monospace, monospace`;
-          ctx.fillStyle = '#CBD5E1';
+          ctx.fillStyle = '#D4D4D4';
           ctx.fillText(label, lx + 28 * scale, ly + 3.5);
         }
       };
@@ -249,8 +249,8 @@ export function ServiceEngineeringCanvas({
         48 + explode * 26,
         '#475569',
         '#334155',
-        '#1E293B',
-        '#94A3B8',
+        '#1F1F1F',
+        '#A3A3A3',
         12,
         '04 · OSB DECKING',
       );
@@ -267,19 +267,19 @@ export function ServiceEngineeringCanvas({
       );
       drawIsoLayer(
         6 - explode * 16,
-        'rgba(234, 88, 12, 0.28)',
-        '#9A3412',
-        '#7C2D12',
-        '#EA580C',
+        'rgba(212, 175, 90, 0.28)',
+        '#7A6024',
+        '#594519',
+        '#D4AF5A',
         6,
         '02 · ICE & WATER SHIELD',
       );
       drawIsoLayer(
         -16 - explode * 42,
-        '#1E293B',
-        '#0F172A',
+        '#1F1F1F',
+        '#050505',
         '#090E1A',
-        '#F8FAFC',
+        '#FFFFFF',
         10,
         '01 · 24-GA STANDING SEAM',
         true,
@@ -294,7 +294,7 @@ export function ServiceEngineeringCanvas({
         grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
         grad.addColorStop(Math.max(0.05, phase - 0.18), 'rgba(56, 189, 248, 0.08)');
         grad.addColorStop(phase, 'rgba(125, 211, 252, 0.85)');
-        grad.addColorStop(Math.min(0.98, phase + 0.14), 'rgba(234, 88, 12, 0.45)');
+        grad.addColorStop(Math.min(0.98, phase + 0.14), 'rgba(212, 175, 90, 0.45)');
         grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
 
         ctx.strokeStyle = grad;
@@ -316,7 +316,7 @@ export function ServiceEngineeringCanvas({
       ctx.font = '600 11px ui-monospace, monospace';
       ctx.fillStyle = '#38BDF8';
       ctx.fillText('WIND TUNNEL SIM · LAMINAR UPLIFT TEST', 24, 34);
-      ctx.fillStyle = '#EA580C';
+      ctx.fillStyle = '#D4AF5A';
       ctx.fillText(
         `STATUS: ${explode < 0.15 ? 'LOCKED · 160 MPH SEAL' : 'EXPLODED INSPECTION'}`,
         24,
@@ -346,7 +346,7 @@ export function ServiceEngineeringCanvas({
       ctx.restore();
 
       // Concentric tactical radar range rings
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+      ctx.strokeStyle = 'rgba(163, 163, 163, 0.22)';
       ctx.lineWidth = 1;
       for (let r = 1; r <= 4; r++) {
         ctx.beginPath();
@@ -378,12 +378,12 @@ export function ServiceEngineeringCanvas({
         ctx.moveTo(0, 0);
         ctx.arc(0, 0, maxR, a1, a0);
         ctx.closePath();
-        ctx.fillStyle = `rgba(234, 88, 12, ${alpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(212, 175, 90, ${alpha.toFixed(3)})`;
         ctx.fill();
       }
 
       // Crisp leading radar beam line
-      ctx.strokeStyle = '#FB923C';
+      ctx.strokeStyle = '#E6C775';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(0, 0);
@@ -421,7 +421,7 @@ export function ServiceEngineeringCanvas({
       ];
 
       ctx.save();
-      ctx.strokeStyle = 'rgba(234, 88, 12, 0.35)';
+      ctx.strokeStyle = 'rgba(212, 175, 90, 0.35)';
       ctx.lineWidth = 2;
       ctx.setLineDash([6, 5]);
       ctx.beginPath();
@@ -438,7 +438,7 @@ export function ServiceEngineeringCanvas({
       const vy = routePts[segIdx][1] + (routePts[segIdx + 1][1] - routePts[segIdx][1]) * segT;
 
       ctx.setLineDash([]);
-      ctx.strokeStyle = '#EA580C';
+      ctx.strokeStyle = '#D4AF5A';
       ctx.lineWidth = 2.6;
       ctx.beginPath();
       ctx.moveTo(routePts[0][0], routePts[0][1]);
@@ -446,11 +446,11 @@ export function ServiceEngineeringCanvas({
       ctx.lineTo(vx, vy);
       ctx.stroke();
 
-      ctx.fillStyle = '#F8FAFC';
+      ctx.fillStyle = '#FFFFFF';
       ctx.beginPath();
       ctx.arc(vx, vy, 4.2, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#EA580C';
+      ctx.strokeStyle = '#D4AF5A';
       ctx.lineWidth = 2;
       ctx.stroke();
       ctx.restore();
@@ -461,29 +461,29 @@ export function ServiceEngineeringCanvas({
       ctx.arc(hqX, hqY, 4.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.font = '600 9.5px ui-monospace, monospace';
-      ctx.fillStyle = '#94A3B8';
+      ctx.fillStyle = '#A3A3A3';
       ctx.fillText('DISPATCH HQ', hqX - 30, hqY + 17);
 
       // Flashing Roof-Leak Target Reticle
       const ping = (t * 1.4) % 1;
-      ctx.strokeStyle = `rgba(234, 88, 12, ${(1 - ping) * 0.9})`;
+      ctx.strokeStyle = `rgba(212, 175, 90, ${(1 - ping) * 0.9})`;
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.arc(targetX, targetY, 6 + ping * 24, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = '#EA580C';
+      ctx.fillStyle = '#D4AF5A';
       ctx.beginPath();
       ctx.arc(targetX, targetY, 5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#FDBA74';
+      ctx.fillStyle = '#E6C775';
       ctx.fillText('LEAK WAYPOINT', targetX - 34, targetY - 14);
 
       // Live Countdown Telemetry HUD
       const etaMins = Math.max(18, Math.round(112 - routeProg * 86));
       ctx.font = '600 11px ui-monospace, monospace';
-      ctx.fillStyle = '#EA580C';
+      ctx.fillStyle = '#D4AF5A';
       ctx.fillText('DOPPLER STORM RADAR · ACTIVE', 24, 34);
-      ctx.fillStyle = '#E2E8F0';
+      ctx.fillStyle = '#E5E5E5';
       ctx.fillText(`CREW #04 EN ROUTE · ETA 01:${String(etaMins % 60).padStart(2, '0')} HR`, 24, 52);
     };
 
@@ -498,8 +498,8 @@ export function ServiceEngineeringCanvas({
       const sunY = height * 0.19;
       const sunGlow = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, 52);
       sunGlow.addColorStop(0, 'rgba(251, 191, 36, 0.95)');
-      sunGlow.addColorStop(0.45, 'rgba(234, 88, 12, 0.4)');
-      sunGlow.addColorStop(1, 'rgba(234, 88, 12, 0)');
+      sunGlow.addColorStop(0.45, 'rgba(212, 175, 90, 0.4)');
+      sunGlow.addColorStop(1, 'rgba(212, 175, 90, 0)');
       ctx.fillStyle = sunGlow;
       ctx.beginPath();
       ctx.arc(sunX, sunY, 52, 0, Math.PI * 2);
@@ -512,7 +512,7 @@ export function ServiceEngineeringCanvas({
 
       // Architectural Flat-Roof Cutaway Layers
       // 1. White Cool-Roof TPO Membrane (glows crisply where solar beams reflect)
-      ctx.fillStyle = '#F8FAFC';
+      ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(marginX, tpoY, roofW, 11);
       ctx.strokeStyle = '#38BDF8';
       ctx.lineWidth = 1.5;
@@ -521,14 +521,14 @@ export function ServiceEngineeringCanvas({
       // 2. Tapered Polyiso Thermal Insulation Layer
       const insGrad = ctx.createLinearGradient(0, tpoY + 11, 0, tpoY + 46);
       insGrad.addColorStop(0, '#475569');
-      insGrad.addColorStop(1, '#1E293B');
+      insGrad.addColorStop(1, '#1F1F1F');
       ctx.fillStyle = insGrad;
       ctx.fillRect(marginX, tpoY + 11, roofW, 34);
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.strokeStyle = 'rgba(163, 163, 163, 0.25)';
       ctx.strokeRect(marginX, tpoY + 11, roofW, 34);
 
       // 3. Corrugated Structural Steel Deck
-      ctx.strokeStyle = '#94A3B8';
+      ctx.strokeStyle = '#A3A3A3';
       ctx.lineWidth = 2;
       ctx.beginPath();
       const ribW = 24;
@@ -551,7 +551,7 @@ export function ServiceEngineeringCanvas({
 
         // Incoming golden solar beam
         ctx.save();
-        ctx.strokeStyle = 'rgba(251, 146, 60, 0.85)';
+        ctx.strokeStyle = 'rgba(230, 199, 117, 0.85)';
         ctx.lineWidth = 2;
         ctx.setLineDash([10, 8]);
         ctx.lineDashOffset = -t * 78;
@@ -600,22 +600,22 @@ export function ServiceEngineeringCanvas({
       const currentTemp = Math.round(148 - coolRatio * 74); // oscillates smoothly 148°F -> 74°F
 
       const barGrad = ctx.createLinearGradient(marginX, barY, marginX + barW, barY);
-      barGrad.addColorStop(0, '#EA580C');
-      barGrad.addColorStop(0.5, '#F59E0B');
+      barGrad.addColorStop(0, '#D4AF5A');
+      barGrad.addColorStop(0.5, '#D4AF5A');
       barGrad.addColorStop(1, '#38BDF8');
 
-      ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
+      ctx.fillStyle = 'rgba(38, 38, 38, 0.85)';
       ctx.fillRect(marginX, barY, barW, 12);
       ctx.fillStyle = barGrad;
       ctx.fillRect(marginX, barY, barW * (0.28 + coolRatio * 0.72), 12);
 
       // Indicator knob
       const knobX = marginX + barW * (0.28 + coolRatio * 0.72);
-      ctx.fillStyle = '#F8FAFC';
+      ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(knobX - 2, barY - 4, 4, 20);
 
       ctx.font = '600 11px ui-monospace, monospace';
-      ctx.fillStyle = '#FDBA74';
+      ctx.fillStyle = '#E6C775';
       ctx.fillText('MEMBRANE SURFACE: 148°F', marginX, barY + 29);
       ctx.fillStyle = '#38BDF8';
       const rightLabel = `INTERIOR DECK: ${currentTemp}°F (-${148 - currentTemp}°F)`;
@@ -644,9 +644,9 @@ export function ServiceEngineeringCanvas({
       ctx.lineTo(eaveX, eaveY + 24);
       ctx.lineTo(roofStartX, roofStartY + 24);
       ctx.closePath();
-      ctx.fillStyle = '#1E293B';
+      ctx.fillStyle = '#1F1F1F';
       ctx.fill();
-      ctx.strokeStyle = '#64748B';
+      ctx.strokeStyle = '#737373';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
@@ -657,9 +657,9 @@ export function ServiceEngineeringCanvas({
       ctx.save();
       ctx.translate(skyX, skyY);
       ctx.rotate(slopeAngle);
-      ctx.fillStyle = '#0F172A';
+      ctx.fillStyle = '#050505';
       ctx.fillRect(-38, -22, 76, 22);
-      ctx.strokeStyle = '#EA580C';
+      ctx.strokeStyle = '#D4AF5A';
       ctx.lineWidth = 2;
       ctx.strokeRect(-38, -22, 76, 22);
       // Skylight Glass Glazing Sheen
@@ -672,7 +672,7 @@ export function ServiceEngineeringCanvas({
       ctx.restore();
 
       // Custom-Bent Copper Drip Edge Flashing
-      ctx.strokeStyle = '#EA580C';
+      ctx.strokeStyle = '#D4AF5A';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(roofStartX, roofStartY - 1);
@@ -683,14 +683,14 @@ export function ServiceEngineeringCanvas({
       // Seamless Half-Round 16-oz Copper Gutter Profile
       ctx.beginPath();
       ctx.arc(gutterCx, gutterCy, 20, 0, Math.PI, false);
-      ctx.fillStyle = 'rgba(234, 88, 12, 0.22)';
+      ctx.fillStyle = 'rgba(212, 175, 90, 0.22)';
       ctx.fill();
-      ctx.strokeStyle = '#EA580C';
+      ctx.strokeStyle = '#D4AF5A';
       ctx.lineWidth = 3.2;
       ctx.stroke();
 
       // Oversized Copper Downspout Gooseneck & Vertical Pipe
-      ctx.strokeStyle = 'rgba(234, 88, 12, 0.28)';
+      ctx.strokeStyle = 'rgba(212, 175, 90, 0.28)';
       ctx.lineWidth = 18;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -701,7 +701,7 @@ export function ServiceEngineeringCanvas({
       ctx.lineTo(pipeX, pipeBottomY);
       ctx.stroke();
 
-      ctx.strokeStyle = '#EA580C';
+      ctx.strokeStyle = '#D4AF5A';
       ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.moveTo(gutterCx - 8, gutterCy + 18);
@@ -757,7 +757,7 @@ export function ServiceEngineeringCanvas({
       ctx.font = '600 11px ui-monospace, monospace';
       ctx.fillStyle = '#38BDF8';
       ctx.fillText('HYDRO-FLOW CHANNEL SIM · ZERO OVERFLOW', 24, 34);
-      ctx.fillStyle = '#EA580C';
+      ctx.fillStyle = '#D4AF5A';
       ctx.fillText('16-OZ SEAMLESS COPPER + VELUX CRICKET FLASHING', 24, 52);
     };
 
@@ -771,7 +771,7 @@ export function ServiceEngineeringCanvas({
       const eaveY = height * 0.62;
 
       // Isometric Wireframe Architectural House Silhouette
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.48)';
+      ctx.strokeStyle = 'rgba(163, 163, 163, 0.48)';
       ctx.lineWidth = 1.3;
       ctx.beginPath();
       // Left & right roof slopes
@@ -787,7 +787,7 @@ export function ServiceEngineeringCanvas({
       ctx.stroke();
 
       // Internal truss wireframe ribs
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+      ctx.strokeStyle = 'rgba(163, 163, 163, 0.2)';
       ctx.lineWidth = 1;
       for (let i = -3; i <= 3; i++) {
         const px = cx + (i / 4) * halfW * 0.85;
@@ -820,8 +820,8 @@ export function ServiceEngineeringCanvas({
       const beamHalfW = 72;
       const coneGrad = ctx.createLinearGradient(droneX, droneY + 8, droneX, eaveY + 18);
       coneGrad.addColorStop(0, 'rgba(56, 189, 248, 0.42)');
-      coneGrad.addColorStop(0.55, 'rgba(234, 88, 12, 0.24)');
-      coneGrad.addColorStop(1, 'rgba(234, 88, 12, 0)');
+      coneGrad.addColorStop(0.55, 'rgba(212, 175, 90, 0.24)');
+      coneGrad.addColorStop(1, 'rgba(212, 175, 90, 0)');
 
       ctx.fillStyle = coneGrad;
       ctx.beginPath();
@@ -858,15 +858,15 @@ export function ServiceEngineeringCanvas({
 
         const thermalGrad = ctx.createRadialGradient(pk.x, pk.y, 2, pk.x, pk.y, rad);
         thermalGrad.addColorStop(0, `rgba(239, 68, 68, ${glowAlpha.toFixed(2)})`);
-        thermalGrad.addColorStop(0.55, `rgba(234, 88, 12, ${(glowAlpha * 0.65).toFixed(2)})`);
-        thermalGrad.addColorStop(1, 'rgba(234, 88, 12, 0)');
+        thermalGrad.addColorStop(0.55, `rgba(212, 175, 90, ${(glowAlpha * 0.65).toFixed(2)})`);
+        thermalGrad.addColorStop(1, 'rgba(212, 175, 90, 0)');
         ctx.fillStyle = thermalGrad;
         ctx.beginPath();
         ctx.arc(pk.x, pk.y, rad, 0, Math.PI * 2);
         ctx.fill();
 
         // Locking Target Crosshair Reticle
-        ctx.strokeStyle = `rgba(251, 146, 60, ${glowAlpha.toFixed(2)})`;
+        ctx.strokeStyle = `rgba(230, 199, 117, ${glowAlpha.toFixed(2)})`;
         ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.arc(pk.x, pk.y, 9 + proximity * 4, 0, Math.PI * 2);
@@ -874,7 +874,7 @@ export function ServiceEngineeringCanvas({
 
         if (proximity > 0.25) {
           ctx.font = '600 9.5px ui-monospace, monospace';
-          ctx.fillStyle = '#FDBA74';
+          ctx.fillStyle = '#E6C775';
           ctx.fillText(pk.label, pk.x - 18, pk.y - 16);
         }
       });
@@ -882,7 +882,7 @@ export function ServiceEngineeringCanvas({
       // Crisp Quadcopter Drone Silhouette
       ctx.save();
       ctx.translate(droneX, droneY);
-      ctx.strokeStyle = '#F8FAFC';
+      ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 2.4;
       ctx.beginPath();
       ctx.moveTo(-20, 0);
@@ -901,7 +901,7 @@ export function ServiceEngineeringCanvas({
       ctx.stroke();
 
       // Central sensor pod
-      ctx.fillStyle = '#EA580C';
+      ctx.fillStyle = '#D4AF5A';
       ctx.fillRect(-7, -4, 14, 8);
       ctx.fillStyle = '#38BDF8';
       ctx.beginPath();
@@ -913,7 +913,7 @@ export function ServiceEngineeringCanvas({
       ctx.font = '600 11px ui-monospace, monospace';
       ctx.fillStyle = '#38BDF8';
       ctx.fillText('AUTONOMOUS LIDAR + FLIR THERMAL PATROL', 24, 34);
-      ctx.fillStyle = '#EA580C';
+      ctx.fillStyle = '#D4AF5A';
       ctx.fillText('SUB-DECK MOISTURE ANOMALY DETECTION: ACTIVE', 24, 52);
     };
 

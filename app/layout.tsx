@@ -25,10 +25,10 @@ const jetbrainsMono = JetBrains_Mono({
 
 const siteUrl = process.env.APP_URL && process.env.APP_URL !== 'MY_APP_URL'
   ? process.env.APP_URL
-  : 'https://vanguardroofing.example.com';
+  : 'https://kingofroofing.example.com';
 
 export const metadata: Metadata = {
-  title: 'Vanguard Roofing – Architectural Roof Systems & 3D Roof Lab',
+  title: 'King of Roofing – Architectural Roof Systems & 3D Roof Lab',
   description:
     'Explore engineered multi-layer roof assemblies in interactive 3D, simulate storm resistance, calculate instant estimates, and book a free inspection.',
   metadataBase: new URL(siteUrl),
@@ -36,16 +36,16 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Vanguard Roofing – Architectural Roof Systems & 3D Roof Lab',
+    title: 'King of Roofing – Architectural Roof Systems & 3D Roof Lab',
     description:
       'Explore engineered multi-layer roof assemblies in interactive 3D, simulate storm resistance, calculate instant estimates, and book a free inspection.',
     type: 'website',
-    siteName: 'Vanguard Roofing',
+    siteName: 'King of Roofing',
     url: siteUrl,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vanguard Roofing – Architectural Roof Systems & 3D Roof Lab',
+    title: 'King of Roofing – Architectural Roof Systems & 3D Roof Lab',
     description:
       'Engineered to outlast every storm. Inspect our 5-layer roof assembly in 3D and calculate an instant itemized estimate.',
   },
@@ -54,12 +54,12 @@ export const metadata: Metadata = {
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'RoofingContractor',
-  name: 'Vanguard Roofing',
+  name: 'King of Roofing',
   description:
     'Architectural residential and commercial roofing contractor specializing in standing seam metal, architectural shingles, clay terracotta tile, natural slate, and storm restoration.',
   url: siteUrl,
   telephone: '+1-800-555-0194',
-  email: 'inspections@vanguardroofing.example.com',
+  email: 'inspections@kingofroofing.example.com',
   priceRange: '$$$',
   areaServed: {
     '@type': 'GeoCircle',
@@ -105,7 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body suppressHydrationWarning className="bg-[#0F172A] text-[#F8FAFC] antialiased">
+      <body suppressHydrationWarning className="bg-[#050505] text-white antialiased">
         {children}
       </body>
     </html>

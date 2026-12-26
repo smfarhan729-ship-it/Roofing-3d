@@ -189,12 +189,12 @@ export function ServicesSection() {
       ref={sectionRef}
       aria-labelledby="services-heading"
       style={{ touchAction: 'pan-y' }}
-      className="relative h-[400vh] touch-pan-y border-t border-white/10 bg-[#0B1120] text-[#F8FAFC]"
+      className="relative h-[400vh] touch-pan-y border-t border-[#262626] bg-[#050505] text-[#FFFFFF]"
     >
       {/* Pinned Full-Viewport 100dvh Dark Architectural Engineering Stage */}
       <div
         style={{ touchAction: 'pan-y' }}
-        className="sticky top-0 flex h-[100dvh] w-full touch-pan-y flex-col justify-between overflow-hidden bg-[#0B1120] pt-16 sm:pt-20"
+        className="sticky top-0 flex h-[100dvh] w-full touch-pan-y flex-col justify-between overflow-hidden bg-[#050505] pt-16 sm:pt-20"
       >
         {/* Subtle Ambient Blueprint Hairline Background */}
         <div
@@ -202,21 +202,21 @@ export function ServicesSection() {
           className="pointer-events-none absolute inset-0 opacity-35"
           style={{
             backgroundImage:
-              'linear-gradient(to right, rgba(148,163,184,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.08) 1px, transparent 1px)',
+              'linear-gradient(to right, rgba(163, 163, 163,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(163, 163, 163,0.08) 1px, transparent 1px)',
             backgroundSize: '56px 56px',
           }}
         />
 
         {/* Top Engineering Stage Header & Live Progress Rail (01 / 05 .. 05 / 05) */}
         <div className="relative z-10 mx-auto w-full max-w-7xl shrink-0 px-4 pt-2 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-white/10 pb-3 sm:pb-4">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#262626] pb-3 sm:pb-4">
             <div className="min-w-0">
-              <p className="font-mono text-[10px] font-semibold tracking-wider text-[#EA580C] uppercase sm:text-xs">
+              <p className="font-mono text-[10px] font-semibold tracking-wider text-[#D4AF5A] uppercase sm:text-xs">
                 Core Capabilities <span aria-hidden="true">·</span> Live Engineering Lab
               </p>
               <h2
                 id="services-heading"
-                className="font-display mt-0.5 text-lg font-bold tracking-tight text-[#F8FAFC] sm:text-2xl lg:text-3xl"
+                className="font-display mt-0.5 text-lg font-bold tracking-tight text-[#FFFFFF] sm:text-2xl lg:text-3xl"
               >
                 Precision Roofing Built Like Structural Architecture
               </h2>
@@ -226,16 +226,16 @@ export function ServicesSection() {
             <div className="flex items-center gap-3">
               <span
                 data-testid="services-chapter-counter"
-                className="font-mono text-xs font-semibold text-[#F8FAFC] tabular-nums sm:text-sm"
+                className="font-mono text-xs font-semibold text-[#FFFFFF] tabular-nums sm:text-sm"
               >
-                0{activeIndex + 1} <span className="text-[#64748B]">/ 05</span>
+                0{activeIndex + 1} <span className="text-[#737373]">/ 05</span>
               </span>
               <div
                 aria-hidden="true"
                 className="h-1.5 w-24 overflow-hidden rounded-full bg-white/10 sm:w-36"
               >
                 <div
-                  className="h-full origin-left bg-[#EA580C] transition-transform duration-150"
+                  className="h-full origin-left bg-[#D4AF5A] transition-transform duration-150"
                   style={{
                     transform: `scaleX(${Math.max(0.08, Math.min(1, scrollProgress || (activeIndex + 1) / 5))})`,
                   }}
@@ -262,12 +262,12 @@ export function ServicesSection() {
                   aria-hidden="true"
                   className={`pointer-events-none absolute z-20 h-3 w-3 ${pos}`}
                 >
-                  <span className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-[#EA580C]/80" />
-                  <span className="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 bg-[#EA580C]/80" />
+                  <span className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-[#D4AF5A]/80" />
+                  <span className="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 bg-[#D4AF5A]/80" />
                 </span>
               ))}
 
-              <div className="relative h-full w-full overflow-hidden rounded-sm border border-white/15 bg-[#070C17] shadow-[0_24px_64px_rgba(0,0,0,0.55)]">
+              <div className="relative h-full w-full overflow-hidden rounded-sm border border-[#262626] bg-[#050505] shadow-[0_24px_64px_rgba(0,0,0,0.55)]">
                 {/* Live 60fps Canvas Physics Engine (stays mounted for zero flicker) */}
                 <div
                   key={`stage-morph-${activeService.id}`}
@@ -281,8 +281,8 @@ export function ServicesSection() {
                 </div>
 
                 {/* Bottom Stage Telemetry Strip */}
-                <div className="pointer-events-none absolute right-3 bottom-2.5 left-3 flex items-center justify-between gap-2 border-t border-white/10 pt-2">
-                  <span className="truncate font-mono text-[10px] font-medium tracking-wide text-[#94A3B8]">
+                <div className="pointer-events-none absolute right-3 bottom-2.5 left-3 flex items-center justify-between gap-2 border-t border-[#262626] pt-2">
+                  <span className="truncate font-mono text-[10px] font-medium tracking-wide text-[#A3A3A3]">
                     {activeSpec.stageLabel}
                   </span>
                   <span className="hidden items-center gap-1.5 font-mono text-[10px] text-emerald-400 sm:inline-flex">
@@ -301,14 +301,14 @@ export function ServicesSection() {
             >
               {/* Chapter Tag + Glowing Lucide Icon Badge */}
               <div className="kinetic-fade-up flex items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[#EA580C]/45 bg-[#EA580C]/15 text-[#EA580C] shadow-[0_0_20px_rgba(234,88,12,0.22)]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[#D4AF5A]/45 bg-[#D4AF5A]/15 text-[#D4AF5A] shadow-[0_0_20px_rgba(212,175,90,0.22)]">
                   <ActiveIcon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <span className="font-mono text-[11px] font-semibold tracking-wider text-[#EA580C] uppercase">
+                  <span className="font-mono text-[11px] font-semibold tracking-wider text-[#D4AF5A] uppercase">
                     {activeService.number}. {activeSpec.tag}
                   </span>
-                  <p className="font-mono text-[11px] text-[#94A3B8] tabular-nums">
+                  <p className="font-mono text-[11px] text-[#A3A3A3] tabular-nums">
                     {activeService.metric}
                   </p>
                 </div>
@@ -316,14 +316,14 @@ export function ServicesSection() {
 
               {/* Split-Line Kinetic Display Title Reveal */}
               <div className="mt-3 overflow-hidden sm:mt-4">
-                <h3 className="kinetic-split-line font-display text-xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl lg:text-[32px] lg:leading-[1.12]">
+                <h3 className="kinetic-split-line font-display text-xl font-bold tracking-tight text-[#FFFFFF] sm:text-3xl lg:text-[32px] lg:leading-[1.12]">
                   {activeService.title}
                 </h3>
               </div>
 
               <p
                 style={{ animationDelay: '70ms' }}
-                className="kinetic-fade-up mt-1.5 text-xs font-medium text-[#CBD5E1] sm:mt-2 sm:text-sm"
+                className="kinetic-fade-up mt-1.5 text-xs font-medium text-[#D4D4D4] sm:mt-2 sm:text-sm"
               >
                 {activeService.subtitle}
               </p>
@@ -331,17 +331,17 @@ export function ServicesSection() {
               {/* 3 Live Animated Engineering Spec Counters */}
               <div
                 style={{ animationDelay: '120ms' }}
-                className="kinetic-fade-up mt-3 grid grid-cols-3 gap-2 border-y border-white/10 py-2.5 sm:mt-5 sm:gap-3 sm:py-3.5"
+                className="kinetic-fade-up mt-3 grid grid-cols-3 gap-2 border-y border-[#262626] py-2.5 sm:mt-5 sm:gap-3 sm:py-3.5"
               >
                 {activeSpec.stats.map((stat) => (
                   <div
                     key={stat.label}
                     className="rounded-sm border border-white/8 bg-white/[0.03] px-2.5 py-1.5 sm:px-3 sm:py-2"
                   >
-                    <p className="font-mono text-sm font-bold text-[#EA580C] tabular-nums sm:text-lg">
+                    <p className="font-mono text-sm font-bold text-[#D4AF5A] tabular-nums sm:text-lg">
                       {stat.value}
                     </p>
-                    <p className="text-[10px] text-[#94A3B8] sm:text-[11px]">{stat.label}</p>
+                    <p className="text-[10px] text-[#A3A3A3] sm:text-[11px]">{stat.label}</p>
                   </div>
                 ))}
               </div>
@@ -349,7 +349,7 @@ export function ServicesSection() {
               {/* Concise Structural Engineering Highlights (compact on mobile, full 3 bullets on sm+) */}
               <ul
                 style={{ animationDelay: '170ms' }}
-                className="kinetic-fade-up mt-3 space-y-1.5 text-xs leading-relaxed text-[#CBD5E1] sm:mt-4 sm:space-y-2 sm:text-sm"
+                className="kinetic-fade-up mt-3 space-y-1.5 text-xs leading-relaxed text-[#D4D4D4] sm:mt-4 sm:space-y-2 sm:text-sm"
               >
                 {activeSpec.highlights.map((item, hIdx) => (
                   <li
@@ -357,7 +357,7 @@ export function ServicesSection() {
                     className={`flex items-start gap-2 ${hIdx === 2 ? 'hidden sm:flex' : 'flex'}`}
                   >
                     <Check
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#EA580C] sm:h-4 sm:w-4"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AF5A] sm:h-4 sm:w-4"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -374,7 +374,7 @@ export function ServicesSection() {
                   type="button"
                   data-testid={`service-cta-${activeService.id}`}
                   onClick={() => openInspectionModal(activeService.defaultServiceOption)}
-                  className="group inline-flex items-center gap-2 rounded-sm bg-[#EA580C] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_10px_28px_rgba(234,88,12,0.3)] transition-all duration-200 hover:bg-[#C2410C] active:scale-[0.98] sm:px-6 sm:py-3 sm:text-sm"
+                  className="group inline-flex items-center gap-2 rounded-sm bg-[#D4AF5A] px-5 py-2.5 text-xs font-bold text-[#050505] shadow-[0_10px_28px_rgba(212,175,90,0.3)] transition-all duration-200 hover:bg-[#E6C775] active:scale-[0.98] sm:px-6 sm:py-3 sm:text-sm"
                 >
                   <span>Request Service Quote</span>
                   <ArrowRight
@@ -386,9 +386,9 @@ export function ServicesSection() {
                 {isEmergency && (
                   <a
                     href="tel:+18005550194"
-                    className="inline-flex items-center gap-2 rounded-sm border border-white/20 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#EA580C] hover:text-[#EA580C] sm:py-3 sm:text-sm"
+                    className="inline-flex items-center gap-2 rounded-sm border border-white/20 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-[#D4AF5A] hover:text-[#D4AF5A] sm:py-3 sm:text-sm"
                   >
-                    <Phone className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                    <Phone className="h-3.5 w-3.5 text-[#D4AF5A]" aria-hidden="true" />
                     <span className="font-mono tabular-nums">(800) 555-0194</span>
                   </a>
                 )}
@@ -398,7 +398,7 @@ export function ServicesSection() {
         </div>
 
         {/* Bottom 5-Chapter Interactive Jump Rail (Scroll-Synced + Tap-to-Jump) */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl shrink-0 border-t border-white/10 bg-[#080D1A]/90 px-4 py-2.5 backdrop-blur-sm sm:px-6 sm:py-3.5 lg:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-7xl shrink-0 border-t border-[#262626] bg-[#080808]/90 px-4 py-2.5 backdrop-blur-sm sm:px-6 sm:py-3.5 lg:px-8">
           <div
             role="tablist"
             aria-label="Roofing Engineering Capabilities"
@@ -427,20 +427,20 @@ export function ServicesSection() {
                   onClick={() => jumpToChapter(idx)}
                   className={`group relative flex flex-col items-start overflow-hidden rounded-sm border px-2 py-2 text-left transition-all duration-200 sm:px-3.5 sm:py-2.5 ${
                     isCurrent
-                      ? 'border-[#EA580C] bg-[#EA580C]/14 text-[#F8FAFC]'
-                      : 'border-white/10 bg-white/[0.02] text-[#94A3B8] hover:border-white/25 hover:text-[#F8FAFC]'
+                      ? 'border-[#D4AF5A] bg-[#D4AF5A]/14 text-[#FFFFFF]'
+                      : 'border-[#262626] bg-white/[0.02] text-[#A3A3A3] hover:border-white/25 hover:text-[#FFFFFF]'
                   }`}
                 >
                   {/* Top active copper progress indicator */}
                   <span
                     aria-hidden="true"
-                    className={`absolute top-0 left-0 h-[2px] w-full origin-left bg-[#EA580C] transition-transform duration-300 ${
+                    className={`absolute top-0 left-0 h-[2px] w-full origin-left bg-[#D4AF5A] transition-transform duration-300 ${
                       isCurrent ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
                   <span
                     className={`font-mono text-[10px] font-semibold tabular-nums sm:text-xs ${
-                      isCurrent ? 'text-[#EA580C]' : 'text-[#64748B] group-hover:text-[#94A3B8]'
+                      isCurrent ? 'text-[#D4AF5A]' : 'text-[#737373] group-hover:text-[#A3A3A3]'
                     }`}
                   >
                     {service.number}

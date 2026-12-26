@@ -72,8 +72,8 @@ export const ROOF_MATERIALS: Record<RoofMaterialId, RoofMaterialSpec> = {
     name: 'Clay Terracotta Tile',
     shortName: 'Clay Tile',
     tagline: 'Kiln-fired barrel terracotta with natural convective air channels',
-    swatchHex: '#C2410C',
-    accentHex: '#EA580C',
+    swatchHex: '#9A3412',
+    accentHex: '#D4AF5A',
     warrantyYears: 50,
     windRatingMph: 150,
     energyEfficiency: 'Thermal Mass · +41% Attic Cooling',
@@ -284,7 +284,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'rev-1',
     quote:
-      'After a 75 MPH hailstorm shredded our old shingles, Vanguard used thermal drone scans to uncover hidden decking rot our insurer initially missed. The new charcoal standing seam system survived last winter without a single ice dam.',
+      'After a 75 MPH hailstorm shredded our old shingles, King of Roofing used thermal drone scans to uncover hidden decking rot our insurer initially missed. The new charcoal standing seam system survived last winter without a single ice dam.',
     author: 'Marcus & Elena Thornton',
     role: 'Homeowners · 3,450 sq. ft. Modern Residence',
     location: 'Cherry Creek, Denver',
@@ -295,18 +295,18 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'rev-2',
     quote:
-      'Their crew fabricated every copper valley and chimney cricket on site. The itemized estimate matched our final invoice to the dollar, and our stone estate looks like it came straight out of an architectural monograph.',
+      'Their crew fabricated every custom valley and chimney cricket on site. The itemized estimate matched our final invoice to the dollar, and our stone estate looks like it came straight out of an architectural monograph.',
     author: 'Dr. Katherine Linwood',
     role: 'Estate Owner · 4,800 sq. ft. Historic Stone Home',
     location: 'Boulder Foothills',
-    systemInstalled: 'Natural Slate + Copper Trim',
+    systemInstalled: 'Natural Slate + Gold Trim',
     outcome: 'Completed 2 days ahead of 7-day schedule',
     rating: 5,
   },
   {
     id: 'rev-3',
     quote:
-      'We hired Vanguard for a 14,000 sq. ft. multi-family TPO and standing seam retrofit. Zero leaks across three spring storms, clean job sites every evening, and seamless coordination with our property board.',
+      'We hired King of Roofing for a 14,000 sq. ft. multi-family TPO and standing seam retrofit. Zero leaks across three spring storms, clean job sites every evening, and seamless coordination with our property board.',
     author: 'David Castellano',
     role: 'Director of Facilities · Ridgeview Properties',
     location: 'Golden, CO',

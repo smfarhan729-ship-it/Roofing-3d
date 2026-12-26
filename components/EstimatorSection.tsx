@@ -72,8 +72,8 @@ const MATERIAL_ROI: Record<RoofMaterialId, MaterialRoiMetrics> = {
     insuranceRingPct: 86,
     unitLabel: 'Seam Panels',
     unitsPer100SqFt: 5.4,
-    cadAccent: '#EA580C',
-    cadFill: '#1E293B',
+    cadAccent: '#D4AF5A',
+    cadFill: '#1F1F1F',
   },
   'asphalt-shingle': {
     energyDropPct: 18,
@@ -84,8 +84,8 @@ const MATERIAL_ROI: Record<RoofMaterialId, MaterialRoiMetrics> = {
     insuranceRingPct: 68,
     unitLabel: 'Shingle Bundles',
     unitsPer100SqFt: 3.1,
-    cadAccent: '#94A3B8',
-    cadFill: '#2A3548',
+    cadAccent: '#A3A3A3',
+    cadFill: '#262626',
   },
   'clay-tile': {
     energyDropPct: 41,
@@ -96,8 +96,8 @@ const MATERIAL_ROI: Record<RoofMaterialId, MaterialRoiMetrics> = {
     insuranceRingPct: 82,
     unitLabel: 'Clay Barrel Tiles',
     unitsPer100SqFt: 95,
-    cadAccent: '#EA580C',
-    cadFill: '#7C2D12',
+    cadAccent: '#D4AF5A',
+    cadFill: '#594519',
   },
   'natural-slate': {
     energyDropPct: 26,
@@ -108,7 +108,7 @@ const MATERIAL_ROI: Record<RoofMaterialId, MaterialRoiMetrics> = {
     insuranceRingPct: 96,
     unitLabel: 'Quarried Slates',
     unitsPer100SqFt: 72,
-    cadAccent: '#FDBA74',
+    cadAccent: '#E6C775',
     cadFill: '#334155',
   },
 };
@@ -247,7 +247,7 @@ function RadialRoiGauge({
   const offset = circumference * (1 - clamped / 100);
 
   return (
-    <div className="flex flex-col items-center rounded-sm border border-white/10 bg-[#0F172A]/85 px-2.5 py-3 text-center">
+    <div className="flex flex-col items-center rounded-sm border border-[#262626] bg-[#050505]/85 px-2.5 py-3 text-center">
       <div className="relative flex h-16 w-16 items-center justify-center">
         <svg viewBox="0 0 62 62" className="h-16 w-16 -rotate-90" aria-hidden="true">
           <circle
@@ -255,7 +255,7 @@ function RadialRoiGauge({
             cy="31"
             r={radius}
             fill="none"
-            stroke="rgba(148, 163, 184, 0.16)"
+            stroke="rgba(163, 163, 163, 0.16)"
             strokeWidth="4.5"
           />
           <circle
@@ -273,12 +273,12 @@ function RadialRoiGauge({
             }}
           />
         </svg>
-        <span className="font-mono absolute text-xs font-bold text-[#F8FAFC] tabular-nums">
+        <span className="font-mono absolute text-xs font-bold text-[#FFFFFF] tabular-nums">
           {valueText}
         </span>
       </div>
-      <p className="mt-2 text-[11px] font-semibold text-[#E2E8F0]">{label}</p>
-      <p className="mt-0.5 font-mono text-[10px] text-[#94A3B8] tabular-nums">{sublabel}</p>
+      <p className="mt-2 text-[11px] font-semibold text-[#E5E5E5]">{label}</p>
+      <p className="mt-0.5 font-mono text-[10px] text-[#A3A3A3] tabular-nums">{sublabel}</p>
     </div>
   );
 }
@@ -360,39 +360,39 @@ function LiveRoofCadBlueprint({
     <div
       data-testid="live-roof-cad-blueprint"
       style={{ touchAction: 'pan-y' }}
-      className="relative overflow-hidden rounded-sm border border-white/12 bg-[#070D19] p-4 sm:p-5"
+      className="relative overflow-hidden rounded-sm border border-[#262626] bg-[#070707] p-4 sm:p-5"
     >
       {/* Blueprint Header Telemetry Row */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#262626] pb-3">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
-          <span className="font-mono text-[11px] font-semibold tracking-wider text-[#CBD5E1]">
+          <SlidersHorizontal className="h-3.5 w-3.5 text-[#D4AF5A]" aria-hidden="true" />
+          <span className="font-mono text-[11px] font-semibold tracking-wider text-[#D4D4D4]">
             LIVE ARCHITECTURAL ROOF CAD · {matSpec.shortName.toUpperCase()}
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] tabular-nums">
-          <span className="text-[#94A3B8]">
-            PITCH <strong className="text-[#EA580C]">{Math.round(smoothAngle)}°</strong> ({pitchSpec.multiplier})
+          <span className="text-[#A3A3A3]">
+            PITCH <strong className="text-[#D4AF5A]">{Math.round(smoothAngle)}°</strong> ({pitchSpec.multiplier})
           </span>
           <span aria-hidden="true" className="text-white/20">
             |
           </span>
-          <span className="text-[#94A3B8]">
-            LOAD <strong className="text-[#F8FAFC]">{estimatedUnits.toLocaleString()}</strong> {roi.unitLabel}
+          <span className="text-[#A3A3A3]">
+            LOAD <strong className="text-[#FFFFFF]">{estimatedUnits.toLocaleString()}</strong> {roi.unitLabel}
           </span>
         </div>
       </div>
 
       {/* Isometric / Cross-Section CAD Viewport */}
-      <div className="relative mt-3 w-full overflow-hidden rounded-sm border border-white/8 bg-[#050A14]">
+      <div className="relative mt-3 w-full overflow-hidden rounded-sm border border-white/8 bg-[#050505]">
         {/* Technical Coordinate Grid Backdrop */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-30"
           style={{
             backgroundImage:
-              'linear-gradient(to right, rgba(148,163,184,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.22) 1px, transparent 1px)',
+              'linear-gradient(to right, rgba(163, 163, 163,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(163, 163, 163,0.22) 1px, transparent 1px)',
             backgroundSize: '24px 24px',
           }}
         />
@@ -407,33 +407,33 @@ function LiveRoofCadBlueprint({
             {/* 1. Standing Seam Vertical Ribs Pattern */}
             <pattern id="cad-pat-seam" width="12" height="12" patternUnits="userSpaceOnUse">
               <rect width="12" height="12" fill="#182338" />
-              <line x1="2" y1="0" x2="2" y2="12" stroke="#EA580C" strokeWidth="1.25" strokeOpacity="0.85" />
-              <line x1="3.5" y1="0" x2="3.5" y2="12" stroke="#F8FAFC" strokeWidth="0.45" strokeOpacity="0.25" />
+              <line x1="2" y1="0" x2="2" y2="12" stroke="#D4AF5A" strokeWidth="1.25" strokeOpacity="0.85" />
+              <line x1="3.5" y1="0" x2="3.5" y2="12" stroke="#FFFFFF" strokeWidth="0.45" strokeOpacity="0.25" />
             </pattern>
 
             {/* 2. Architectural Shingle Staggered Courses Pattern */}
             <pattern id="cad-pat-shingle" width="22" height="12" patternUnits="userSpaceOnUse">
-              <rect width="22" height="12" fill="#232E42" />
-              <line x1="0" y1="6" x2="22" y2="6" stroke="#94A3B8" strokeWidth="0.9" strokeOpacity="0.5" />
-              <line x1="0" y1="12" x2="22" y2="12" stroke="#94A3B8" strokeWidth="0.9" strokeOpacity="0.5" />
-              <line x1="7" y1="0" x2="7" y2="6" stroke="#CBD5E1" strokeWidth="0.8" strokeOpacity="0.35" />
-              <line x1="18" y1="6" x2="18" y2="12" stroke="#CBD5E1" strokeWidth="0.8" strokeOpacity="0.35" />
+              <rect width="22" height="12" fill="#222222" />
+              <line x1="0" y1="6" x2="22" y2="6" stroke="#A3A3A3" strokeWidth="0.9" strokeOpacity="0.5" />
+              <line x1="0" y1="12" x2="22" y2="12" stroke="#A3A3A3" strokeWidth="0.9" strokeOpacity="0.5" />
+              <line x1="7" y1="0" x2="7" y2="6" stroke="#D4D4D4" strokeWidth="0.8" strokeOpacity="0.35" />
+              <line x1="18" y1="6" x2="18" y2="12" stroke="#D4D4D4" strokeWidth="0.8" strokeOpacity="0.35" />
             </pattern>
 
             {/* 3. Clay Terracotta Scalloped Waves Pattern */}
             <pattern id="cad-pat-clay" width="16" height="12" patternUnits="userSpaceOnUse">
-              <rect width="16" height="12" fill="#5D2411" />
+              <rect width="16" height="12" fill="#3D3012" />
               <path
                 d="M0 6 Q4 11 8 6 Q12 11 16 6"
                 fill="none"
-                stroke="#EA580C"
+                stroke="#D4AF5A"
                 strokeWidth="1.35"
                 strokeOpacity="0.9"
               />
               <path
                 d="M0 12 Q4 17 8 12 Q12 17 16 12"
                 fill="none"
-                stroke="#FDBA74"
+                stroke="#E6C775"
                 strokeWidth="0.9"
                 strokeOpacity="0.55"
               />
@@ -441,10 +441,10 @@ function LiveRoofCadBlueprint({
 
             {/* 4. Natural Slate Layered Stone Tiles Pattern */}
             <pattern id="cad-pat-slate" width="20" height="14" patternUnits="userSpaceOnUse">
-              <rect width="20" height="14" fill="#273244" />
-              <rect x="0.5" y="0.5" width="9" height="6" fill="none" stroke="#94A3B8" strokeWidth="0.85" strokeOpacity="0.55" />
-              <rect x="10.5" y="0.5" width="9" height="6" fill="none" stroke="#CBD5E1" strokeWidth="0.7" strokeOpacity="0.35" />
-              <rect x="5.5" y="7.5" width="9" height="6" fill="none" stroke="#94A3B8" strokeWidth="0.85" strokeOpacity="0.55" />
+              <rect width="20" height="14" fill="#242424" />
+              <rect x="0.5" y="0.5" width="9" height="6" fill="none" stroke="#A3A3A3" strokeWidth="0.85" strokeOpacity="0.55" />
+              <rect x="10.5" y="0.5" width="9" height="6" fill="none" stroke="#D4D4D4" strokeWidth="0.7" strokeOpacity="0.35" />
+              <rect x="5.5" y="7.5" width="9" height="6" fill="none" stroke="#A3A3A3" strokeWidth="0.85" strokeOpacity="0.55" />
             </pattern>
           </defs>
 
@@ -454,7 +454,7 @@ function LiveRoofCadBlueprint({
             y1={baseY}
             x2="452"
             y2={baseY}
-            stroke="rgba(148,163,184,0.35)"
+            stroke="rgba(163, 163, 163,0.35)"
             strokeWidth="1"
             strokeDasharray="4 4"
           />
@@ -462,8 +462,8 @@ function LiveRoofCadBlueprint({
           {/* Isometric Side Extrusion Wall */}
           <polygon
             points={isoSideWallPoints}
-            fill="rgba(15, 23, 42, 0.9)"
-            stroke="rgba(148, 163, 184, 0.42)"
+            fill="rgba(14, 14, 14, 0.9)"
+            stroke="rgba(163, 163, 163, 0.42)"
             strokeWidth="1"
           />
 
@@ -482,21 +482,21 @@ function LiveRoofCadBlueprint({
             y={eaveY}
             width={houseW}
             height={wallH}
-            fill="rgba(22, 32, 54, 0.95)"
-            stroke="rgba(226, 232, 240, 0.5)"
+            fill="rgba(20, 20, 20, 0.95)"
+            stroke="rgba(255, 255, 255, 0.5)"
             strokeWidth="1.2"
           />
 
           {/* Property-Type Architectural Facade Details */}
           {propertyType === 'residential' && (
-            <g stroke="rgba(148,163,184,0.55)" strokeWidth="1" fill="rgba(7,13,25,0.75)">
+            <g stroke="rgba(163, 163, 163,0.55)" strokeWidth="1" fill="rgba(7,13,25,0.75)">
               <rect x={cx - 10} y={baseY - 24} width="20" height="24" />
               <rect x={leftWallX + 18} y={eaveY + 12} width="22" height="16" />
               <rect x={rightWallX - 40} y={eaveY + 12} width="22" height="16" />
             </g>
           )}
           {propertyType === 'commercial' && (
-            <g stroke="rgba(148,163,184,0.55)" strokeWidth="1" fill="rgba(56,189,248,0.12)">
+            <g stroke="rgba(163, 163, 163,0.55)" strokeWidth="1" fill="rgba(56,189,248,0.12)">
               <rect x={leftWallX + 14} y={eaveY + 10} width={houseW - 28} height="18" />
               <line x1={cx} y1={eaveY + 10} x2={cx} y2={eaveY + 28} />
               <line x1={cx - houseW * 0.24} y1={eaveY + 10} x2={cx - houseW * 0.24} y2={eaveY + 28} />
@@ -504,7 +504,7 @@ function LiveRoofCadBlueprint({
             </g>
           )}
           {propertyType === 'multi-family' && (
-            <g stroke="rgba(148,163,184,0.55)" strokeWidth="1" fill="rgba(7,13,25,0.75)">
+            <g stroke="rgba(163, 163, 163,0.55)" strokeWidth="1" fill="rgba(7,13,25,0.75)">
               <rect x={cx - halfW * 0.45 - 8} y={baseY - 22} width="16" height="22" />
               <rect x={cx + halfW * 0.45 - 8} y={baseY - 22} width="16" height="22" />
               <line x1={cx} y1={eaveY} x2={cx} y2={baseY} strokeDasharray="3 3" />
@@ -515,12 +515,12 @@ function LiveRoofCadBlueprint({
           <polygon
             points={frontRoofPoints}
             fill={`url(#${patternId})`}
-            stroke="#F8FAFC"
+            stroke="#FFFFFF"
             strokeWidth="1.5"
           />
 
           {/* Engineered Interior Timber Truss X-Ray Lines (Subtle Architectural Depth) */}
-          <g stroke="rgba(253,186,116,0.28)" strokeWidth="0.9" strokeDasharray="3 3">
+          <g stroke="rgba(230, 199, 117,0.28)" strokeWidth="0.9" strokeDasharray="3 3">
             <line x1={cx} y1={peakY + 4} x2={cx} y2={eaveY} />
             <line x1={cx} y1={eaveY} x2={(leftEaveX + cx) / 2} y2={(eaveY + peakY) / 2} />
             <line x1={cx} y1={eaveY} x2={(rightEaveX + cx) / 2} y2={(eaveY + peakY) / 2} />
@@ -532,7 +532,7 @@ function LiveRoofCadBlueprint({
             y1={peakY}
             x2={cx + isoDx}
             y2={peakY + isoDy}
-            stroke="#EA580C"
+            stroke="#D4AF5A"
             strokeWidth="2.8"
             strokeLinecap="round"
           />
@@ -552,20 +552,20 @@ function LiveRoofCadBlueprint({
               y1={eaveY}
               x2={leftEaveX + 38}
               y2={eaveY}
-              stroke="#EA580C"
+              stroke="#D4AF5A"
               strokeWidth="1"
               strokeDasharray="2 2"
             />
             <path
               d={`M ${arcStartX} ${arcStartY} A ${arcR} ${arcR} 0 0 0 ${arcEndX} ${arcEndY}`}
               fill="none"
-              stroke="#FDBA74"
+              stroke="#E6C775"
               strokeWidth="1.6"
             />
             <text
               x={leftEaveX + 34}
               y={eaveY - 8}
-              fill="#FDBA74"
+              fill="#E6C775"
               fontSize="10"
               fontFamily="monospace"
               fontWeight="700"
@@ -581,16 +581,16 @@ function LiveRoofCadBlueprint({
               y1={peakY}
               x2={leftEaveX - 18}
               y2={eaveY}
-              stroke="rgba(234,88,12,0.65)"
+              stroke="rgba(212, 175, 90,0.65)"
               strokeWidth="1"
             />
-            <line x1={leftEaveX - 22} y1={peakY} x2={leftEaveX - 14} y2={peakY} stroke="#EA580C" strokeWidth="1" />
-            <line x1={leftEaveX - 22} y1={eaveY} x2={leftEaveX - 14} y2={eaveY} stroke="#EA580C" strokeWidth="1" />
+            <line x1={leftEaveX - 22} y1={peakY} x2={leftEaveX - 14} y2={peakY} stroke="#D4AF5A" strokeWidth="1" />
+            <line x1={leftEaveX - 22} y1={eaveY} x2={leftEaveX - 14} y2={eaveY} stroke="#D4AF5A" strokeWidth="1" />
             <text
               x={leftEaveX - 24}
               y={(peakY + eaveY) / 2 + 3}
               textAnchor="end"
-              fill="#94A3B8"
+              fill="#A3A3A3"
               fontSize="8.5"
               fontFamily="monospace"
             >
@@ -605,14 +605,14 @@ function LiveRoofCadBlueprint({
               y1={baseY + 20}
               x2={rightWallX}
               y2={baseY + 20}
-              stroke="#EA580C"
+              stroke="#D4AF5A"
               strokeWidth="1.25"
             />
             {/* Left & Right Arrowheads + Extension Ticks */}
-            <line x1={leftWallX} y1={baseY + 6} x2={leftWallX} y2={baseY + 26} stroke="rgba(234,88,12,0.55)" strokeWidth="1" />
-            <line x1={rightWallX} y1={baseY + 6} x2={rightWallX} y2={baseY + 26} stroke="rgba(234,88,12,0.55)" strokeWidth="1" />
-            <polygon points={`${leftWallX},${baseY + 20} ${leftWallX + 7},${baseY + 17} ${leftWallX + 7},${baseY + 23}`} fill="#EA580C" />
-            <polygon points={`${rightWallX},${baseY + 20} ${rightWallX - 7},${baseY + 17} ${rightWallX - 7},${baseY + 23}`} fill="#EA580C" />
+            <line x1={leftWallX} y1={baseY + 6} x2={leftWallX} y2={baseY + 26} stroke="rgba(212, 175, 90,0.55)" strokeWidth="1" />
+            <line x1={rightWallX} y1={baseY + 6} x2={rightWallX} y2={baseY + 26} stroke="rgba(212, 175, 90,0.55)" strokeWidth="1" />
+            <polygon points={`${leftWallX},${baseY + 20} ${leftWallX + 7},${baseY + 17} ${leftWallX + 7},${baseY + 23}`} fill="#D4AF5A" />
+            <polygon points={`${rightWallX},${baseY + 20} ${rightWallX - 7},${baseY + 17} ${rightWallX - 7},${baseY + 23}`} fill="#D4AF5A" />
 
             {/* Dimension Label Pill Background */}
             <rect
@@ -621,15 +621,15 @@ function LiveRoofCadBlueprint({
               width="176"
               height="18"
               rx="2"
-              fill="#050A14"
-              stroke="rgba(234,88,12,0.45)"
+              fill="#050505"
+              stroke="rgba(212, 175, 90,0.45)"
               strokeWidth="0.9"
             />
             <text
               x={cx}
               y={baseY + 23}
               textAnchor="middle"
-              fill="#F8FAFC"
+              fill="#FFFFFF"
               fontSize="9.5"
               fontFamily="monospace"
               fontWeight="700"
@@ -639,10 +639,10 @@ function LiveRoofCadBlueprint({
           </g>
 
           {/* Corner Blueprint Spec Callout */}
-          <text x="14" y="20" fill="rgba(148,163,184,0.75)" fontSize="9" fontFamily="monospace">
+          <text x="14" y="20" fill="rgba(163, 163, 163,0.75)" fontSize="9" fontFamily="monospace">
             ELEVATION CAD · {roofSquares} SQUARES
           </text>
-          <text x="466" y="20" textAnchor="end" fill="#EA580C" fontSize="9" fontFamily="monospace" fontWeight="700">
+          <text x="466" y="20" textAnchor="end" fill="#D4AF5A" fontSize="9" fontFamily="monospace" fontWeight="700">
             {matSpec.windRatingMph} MPH RATED
           </text>
         </svg>
@@ -727,8 +727,8 @@ export function EstimatorSection() {
         pct: materialsPct,
         min: matMin,
         max: matMax,
-        colorClass: 'bg-[#EA580C]',
-        textClass: 'text-[#EA580C]',
+        colorClass: 'bg-[#D4AF5A]',
+        textClass: 'text-[#D4AF5A]',
       },
       labor: {
         key: 'labor' as const,
@@ -824,26 +824,26 @@ export function EstimatorSection() {
     <section
       id="estimator"
       aria-labelledby="estimator-heading"
-      className="scroll-mt-16 border-t border-white/10 bg-[#0F172A] py-20 text-[#F8FAFC] sm:py-28"
+      className="scroll-mt-16 border-t border-[#262626] bg-[#050505] py-20 text-[#FFFFFF] sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Console Header */}
         <div
           ref={headerReveal.ref}
-          className={`scroll-reveal ${headerReveal.isVisible ? 'is-visible' : ''} flex flex-col justify-between gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end`}
+          className={`scroll-reveal ${headerReveal.isVisible ? 'is-visible' : ''} flex flex-col justify-between gap-6 border-b border-[#262626] pb-10 lg:flex-row lg:items-end`}
         >
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wide text-[#EA580C]">
+            <p className="text-xs font-semibold tracking-wide text-[#D4AF5A]">
               Architectural Roof-Sizer & Cost Telemetry Console <span aria-hidden="true">·</span> Synced with 3D Lab
             </p>
             <h2
               id="estimator-heading"
-              className="font-display mt-2 text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl"
+              className="font-display mt-2 text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl"
             >
               Configure Your Roof Geometry & Instant Itemized Price
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+          <p className="max-w-md text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
             Adjust footprint area, roof pitch, and weather armor material to watch the live CAD
             blueprint morph and calculate turnkey investment in real time.
           </p>
@@ -857,7 +857,7 @@ export function EstimatorSection() {
           {/* LEFT COLUMN: Live-Morphing CAD Blueprint + Tactile Roof Configurator Controls */}
           <div
             style={{ transitionDelay: '70ms' }}
-            className={`scroll-reveal ${bodyReveal.isVisible ? 'is-visible' : ''} flex flex-col justify-between gap-6 rounded-sm border border-white/12 bg-[#141F35] p-5 shadow-[0_20px_50px_rgba(2,6,23,0.4)] sm:p-7 lg:col-span-7`}
+            className={`scroll-reveal ${bodyReveal.isVisible ? 'is-visible' : ''} flex flex-col justify-between gap-6 rounded-sm border border-[#262626] bg-[#141414] p-5 shadow-[0_20px_50px_rgba(0,0,0,0.4)] sm:p-7 lg:col-span-7`}
           >
             {/* 1. Live-Morphing Architectural Roof Blueprint Visualizer */}
             <LiveRoofCadBlueprint
@@ -870,8 +870,8 @@ export function EstimatorSection() {
             {/* 2. Property Classification Segmented Bar */}
             <div>
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-[#CBD5E1]">01. Property Classification</span>
-                <span className="font-mono text-[11px] text-[#94A3B8]">
+                <span className="font-semibold text-[#D4D4D4]">01. Property Classification</span>
+                <span className="font-mono text-[11px] text-[#A3A3A3]">
                   Code & staging factor synced
                 </span>
               </div>
@@ -888,13 +888,13 @@ export function EstimatorSection() {
                       onClick={() => setEstimatorPropertyType(opt.id)}
                       className={`flex items-center justify-center gap-2 rounded-sm border px-3 py-2.5 text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
                         isSelected
-                          ? 'border-[#EA580C] bg-[#EA580C]/16 text-[#F8FAFC] shadow-[0_0_16px_rgba(234,88,12,0.18)]'
-                          : 'border-white/10 bg-[#0B1222]/80 text-[#94A3B8] hover:border-white/25 hover:text-[#F8FAFC]'
+                          ? 'border-[#D4AF5A] bg-[#D4AF5A]/16 text-[#FFFFFF] shadow-[0_0_16px_rgba(212,175,90,0.18)]'
+                          : 'border-[#262626] bg-[#0E0E0E]/80 text-[#A3A3A3] hover:border-white/25 hover:text-[#FFFFFF]'
                       }`}
                     >
                       <Icon
                         className={`h-3.5 w-3.5 shrink-0 ${
-                          isSelected ? 'text-[#EA580C]' : 'text-[#94A3B8]'
+                          isSelected ? 'text-[#D4AF5A]' : 'text-[#A3A3A3]'
                         }`}
                         aria-hidden="true"
                       />
@@ -908,12 +908,12 @@ export function EstimatorSection() {
             {/* 3. Tactile Roof Area Slider with Glowing Copper Fill & Floating Tooltip Pill */}
             <div
               style={{ touchAction: 'pan-y' }}
-              className="rounded-sm border border-white/10 bg-[#0B1222]/85 p-4 sm:p-5"
+              className="rounded-sm border border-[#262626] bg-[#0E0E0E]/85 p-4 sm:p-5"
             >
               <div className="flex items-baseline justify-between gap-4">
                 <label
                   htmlFor="estimator-area-input"
-                  className="text-xs font-semibold text-[#CBD5E1]"
+                  className="text-xs font-semibold text-[#D4D4D4]"
                 >
                   02. Roof Surface Footprint
                 </label>
@@ -923,7 +923,7 @@ export function EstimatorSection() {
                     transform: sliderDetentPulse ? 'scale(1.04)' : 'scale(1)',
                     transition: 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1)',
                   }}
-                  className="font-mono text-lg font-bold text-[#F8FAFC] tabular-nums"
+                  className="font-mono text-lg font-bold text-[#FFFFFF] tabular-nums"
                 >
                   {estimator.areaSqFt.toLocaleString()} sq. ft.
                 </span>
@@ -941,17 +941,17 @@ export function EstimatorSection() {
                     })`,
                     transition: 'transform 150ms cubic-bezier(0.22, 1, 0.36, 1)',
                   }}
-                  className="pointer-events-none absolute -top-8 rounded-sm border border-[#EA580C]/70 bg-[#EA580C] px-2.5 py-0.5 font-mono text-[11px] font-bold text-white shadow-[0_6px_18px_rgba(234,88,12,0.45)] whitespace-nowrap tabular-nums"
+                  className="pointer-events-none absolute -top-8 rounded-sm border border-[#D4AF5A]/70 bg-[#D4AF5A] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#050505] shadow-[0_6px_18px_rgba(212,175,90,0.45)] whitespace-nowrap tabular-nums"
                 >
                   {estimator.areaSqFt.toLocaleString()} ft²
-                  <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-[#EA580C]" />
+                  <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-[#D4AF5A]" />
                 </div>
 
                 {/* Track Rail + Glowing Copper Fill */}
                 <div className="relative h-2 w-full rounded-full bg-white/12">
                   <div
                     style={{ width: `${sliderPct}%` }}
-                    className="h-full rounded-full bg-gradient-to-r from-[#C2410C] via-[#EA580C] to-[#FDBA74] shadow-[0_0_16px_rgba(234,88,12,0.65)]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#E6C775] via-[#D4AF5A] to-[#E6C775] shadow-[0_0_16px_rgba(212,175,90,0.65)]"
                   />
                 </div>
 
@@ -973,7 +973,7 @@ export function EstimatorSection() {
                 />
               </div>
 
-              <div className="mt-2 flex justify-between font-mono text-[11px] text-[#94A3B8] tabular-nums">
+              <div className="mt-2 flex justify-between font-mono text-[11px] text-[#A3A3A3] tabular-nums">
                 <span>1,000 sq. ft.</span>
                 <span>3,500 sq. ft.</span>
                 <span>6,000 sq. ft.</span>
@@ -983,8 +983,8 @@ export function EstimatorSection() {
             {/* 4. Roof Pitch Tilt Selector (Low 18° / Standard 32° / Steep 48°) */}
             <div>
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-[#CBD5E1]">03. Roof Pitch & Peak Angle</span>
-                <span className="font-mono text-[11px] text-[#EA580C] tabular-nums">
+                <span className="font-semibold text-[#D4D4D4]">03. Roof Pitch & Peak Angle</span>
+                <span className="font-mono text-[11px] text-[#D4AF5A] tabular-nums">
                   Live CAD Tilt Active
                 </span>
               </div>
@@ -1000,19 +1000,19 @@ export function EstimatorSection() {
                       onClick={() => setEstimatorPitch(p.id)}
                       className={`flex flex-col items-start rounded-sm border p-3 text-left transition-all duration-200 ${
                         isSelected
-                          ? 'border-[#EA580C] bg-[#EA580C]/16 shadow-[0_0_18px_rgba(234,88,12,0.18)]'
-                          : 'border-white/10 bg-[#0B1222]/80 hover:border-white/25'
+                          ? 'border-[#D4AF5A] bg-[#D4AF5A]/16 shadow-[0_0_18px_rgba(212,175,90,0.18)]'
+                          : 'border-[#262626] bg-[#0E0E0E]/80 hover:border-white/25'
                       }`}
                     >
                       <div className="flex w-full items-center justify-between gap-1">
-                        <span className="font-display text-xs font-bold text-[#F8FAFC] sm:text-sm">
+                        <span className="font-display text-xs font-bold text-[#FFFFFF] sm:text-sm">
                           {p.label}
                         </span>
-                        <span className="font-mono text-[11px] font-bold text-[#EA580C] tabular-nums">
+                        <span className="font-mono text-[11px] font-bold text-[#D4AF5A] tabular-nums">
                           {p.angleDeg}°
                         </span>
                       </div>
-                      <span className="mt-1 font-mono text-[10px] text-[#94A3B8] tabular-nums">
+                      <span className="mt-1 font-mono text-[10px] text-[#A3A3A3] tabular-nums">
                         {p.slope} · {p.multiplier}
                       </span>
                     </button>
@@ -1024,10 +1024,10 @@ export function EstimatorSection() {
             {/* 5. Weather Armor Material Selector (Synced live with 3D Hero Model & CAD Pattern) */}
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-[#CBD5E1]">04. Weather Armor Material</span>
+                <span className="font-semibold text-[#D4D4D4]">04. Weather Armor Material</span>
                 <a
                   href="#roof-lab"
-                  className="text-[11px] font-semibold text-[#EA580C] underline-offset-4 hover:underline"
+                  className="text-[11px] font-semibold text-[#D4AF5A] underline-offset-4 hover:underline"
                 >
                   Synced live with 3D Roof Lab ↑
                 </a>
@@ -1044,8 +1044,8 @@ export function EstimatorSection() {
                       onClick={() => setActiveRoofMaterial(mat.id)}
                       className={`flex flex-col items-start rounded-sm border p-3 text-left transition-all duration-200 ${
                         isSelected
-                          ? 'border-[#EA580C] bg-[#EA580C]/16 shadow-[0_0_18px_rgba(234,88,12,0.18)]'
-                          : 'border-white/10 bg-[#0B1222]/80 hover:border-white/25'
+                          ? 'border-[#D4AF5A] bg-[#D4AF5A]/16 shadow-[0_0_18px_rgba(212,175,90,0.18)]'
+                          : 'border-[#262626] bg-[#0E0E0E]/80 hover:border-white/25'
                       }`}
                     >
                       <div className="flex w-full items-center justify-between">
@@ -1055,13 +1055,13 @@ export function EstimatorSection() {
                           style={{ backgroundColor: mat.swatchHex }}
                         />
                         {isSelected && (
-                          <Check className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                          <Check className="h-3.5 w-3.5 text-[#D4AF5A]" aria-hidden="true" />
                         )}
                       </div>
-                      <span className="font-display mt-2 text-xs font-bold text-[#F8FAFC]">
+                      <span className="font-display mt-2 text-xs font-bold text-[#FFFFFF]">
                         {mat.shortName}
                       </span>
-                      <span className="mt-0.5 font-mono text-[10px] text-[#94A3B8] tabular-nums">
+                      <span className="mt-0.5 font-mono text-[10px] text-[#A3A3A3] tabular-nums">
                         {mat.windRatingMph} MPH
                       </span>
                     </button>
@@ -1076,13 +1076,13 @@ export function EstimatorSection() {
             data-testid="estimator-summary-panel"
             aria-label="Itemized Roof Cost Estimate"
             style={{ transitionDelay: '140ms' }}
-            className={`scroll-reveal ${bodyReveal.isVisible ? 'is-visible' : ''} flex flex-col justify-between rounded-sm border border-white/15 bg-[#0B1222] p-6 shadow-[0_20px_50px_rgba(2,6,23,0.45)] sm:p-7 lg:col-span-5`}
+            className={`scroll-reveal ${bodyReveal.isVisible ? 'is-visible' : ''} flex flex-col justify-between rounded-sm border border-[#262626] bg-[#0E0E0E] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:p-7 lg:col-span-5`}
           >
             <div>
               {/* Odometer Header */}
-              <div className="flex items-center justify-between text-xs text-[#94A3B8]">
-                <span className="font-semibold text-[#CBD5E1]">Estimated Turnkey Investment</span>
-                <span className="font-mono text-[#EA580C] tabular-nums">
+              <div className="flex items-center justify-between text-xs text-[#A3A3A3]">
+                <span className="font-semibold text-[#D4D4D4]">Estimated Turnkey Investment</span>
+                <span className="font-mono text-[#D4AF5A] tabular-nums">
                   {estimate.installDaysMin}–{estimate.installDaysMax} Days Install
                 </span>
               </div>
@@ -1091,10 +1091,10 @@ export function EstimatorSection() {
               <div
                 data-testid="estimator-price-range"
                 aria-live="polite"
-                className="font-mono mt-3 flex flex-wrap items-center gap-x-2 text-3xl font-extrabold tracking-tight text-[#F8FAFC] tabular-nums sm:text-[2.15rem]"
+                className="font-mono mt-3 flex flex-wrap items-center gap-x-2 text-3xl font-extrabold tracking-tight text-[#FFFFFF] tabular-nums sm:text-[2.15rem]"
               >
                 <RollingCurrencyOdometer amount={itemizedMinTotal} />
-                <span className="text-xl font-normal text-[#EA580C]">–</span>
+                <span className="text-xl font-normal text-[#D4AF5A]">–</span>
                 <RollingCurrencyOdometer amount={itemizedMaxTotal} />
               </div>
 
@@ -1112,7 +1112,7 @@ export function EstimatorSection() {
                   valueText={`${currentRoi.lifespanYearsNum} Yr`}
                   label="Lifespan"
                   sublabel={currentMaterial.lifespanYears}
-                  strokeHex="#EA580C"
+                  strokeHex="#D4AF5A"
                 />
                 <RadialRoiGauge
                   percent={currentRoi.insuranceRingPct}
@@ -1125,8 +1125,8 @@ export function EstimatorSection() {
 
               {/* Interactive Animated Stacked Cost Breakdown Bar with Exact Dollar Split Tooltips */}
               <div className="mt-6" aria-label="Interactive cost breakdown proportions">
-                <div className="flex items-center justify-between text-[11px] text-[#94A3B8]">
-                  <span className="font-semibold text-[#CBD5E1]">Stacked Investment Split</span>
+                <div className="flex items-center justify-between text-[11px] text-[#A3A3A3]">
+                  <span className="font-semibold text-[#D4D4D4]">Stacked Investment Split</span>
                   <span>Hover or tap segment for dollars</span>
                 </div>
 
@@ -1148,7 +1148,7 @@ export function EstimatorSection() {
                           aria-label={`${seg.label}: ${seg.pct}% (${formatCurrency(seg.min)} to ${formatCurrency(seg.max)})`}
                           style={{ width: `${seg.pct}%` }}
                           className={`h-full transition-[width,opacity,filter] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                            idx > 0 ? 'border-l border-[#0B1222]' : ''
+                            idx > 0 ? 'border-l border-[#0E0E0E]' : ''
                           } ${seg.colorClass} ${
                             activeBreakdown && !isHighlighted ? 'opacity-45' : 'opacity-100 brightness-110'
                           }`}
@@ -1180,7 +1180,7 @@ export function EstimatorSection() {
                             className={`h-2 w-2 shrink-0 rounded-full ${seg.colorClass}`}
                             aria-hidden="true"
                           />
-                          <span className="truncate text-[#CBD5E1]">
+                          <span className="truncate text-[#D4D4D4]">
                             {seg.shortLabel}{' '}
                             <strong className="font-mono text-white tabular-nums">{seg.pct}%</strong>
                           </span>
@@ -1191,21 +1191,21 @@ export function EstimatorSection() {
                 </div>
 
                 {/* Live Hover / Tap Exact Dollar Split Tooltip Readout */}
-                <div className="mt-2.5 flex min-h-[38px] items-center justify-between gap-2 rounded-sm border border-white/10 bg-[#070D19] px-3 py-2 text-[11px]">
+                <div className="mt-2.5 flex min-h-[38px] items-center justify-between gap-2 rounded-sm border border-[#262626] bg-[#070707] px-3 py-2 text-[11px]">
                   {activeSegmentInfo ? (
                     <>
                       <span className={`font-semibold ${activeSegmentInfo.textClass}`}>
                         {activeSegmentInfo.label} ({activeSegmentInfo.pct}%)
                       </span>
-                      <span className="font-mono font-bold text-[#F8FAFC] tabular-nums">
+                      <span className="font-mono font-bold text-[#FFFFFF] tabular-nums">
                         {formatCurrency(activeSegmentInfo.min)} –{' '}
                         {formatCurrency(activeSegmentInfo.max)}
                       </span>
                     </>
                   ) : (
                     <>
-                      <span className="text-[#94A3B8]">5-Layer Structural Envelope Scope</span>
-                      <span className="font-mono font-semibold text-[#CBD5E1] tabular-nums">
+                      <span className="text-[#A3A3A3]">5-Layer Structural Envelope Scope</span>
+                      <span className="font-mono font-semibold text-[#D4D4D4] tabular-nums">
                         {currentMaterial.hailRating}
                       </span>
                     </>
@@ -1214,8 +1214,8 @@ export function EstimatorSection() {
               </div>
 
               {/* Compact Itemized 5-Layer Scope Breakdown */}
-              <div className="mt-5 border-t border-white/10 pt-4">
-                <h3 className="text-xs font-semibold tracking-wide text-[#94A3B8]">
+              <div className="mt-5 border-t border-[#262626] pt-4">
+                <h3 className="text-xs font-semibold tracking-wide text-[#A3A3A3]">
                   Itemized 5-Layer Scope
                 </h3>
                 <ul className="mt-2.5 divide-y divide-white/8">
@@ -1225,18 +1225,18 @@ export function EstimatorSection() {
                       className="flex items-start justify-between gap-3 py-2"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-medium text-[#E2E8F0]">{item.label}</p>
-                        <p className="mt-0.5 truncate text-[10px] text-[#94A3B8]">{item.note}</p>
+                        <p className="truncate text-xs font-medium text-[#E5E5E5]">{item.label}</p>
+                        <p className="mt-0.5 truncate text-[10px] text-[#A3A3A3]">{item.note}</p>
                       </div>
-                      <span className="shrink-0 font-mono text-xs font-semibold text-[#CBD5E1] tabular-nums">
+                      <span className="shrink-0 font-mono text-xs font-semibold text-[#D4D4D4] tabular-nums">
                         {formatCurrency(item.min)}–{formatCurrency(item.max)}
                       </span>
                     </li>
                   ))}
                 </ul>
-                <div className="mt-2 flex items-center justify-between gap-3 border-t border-white/15 pt-2.5 text-xs">
-                  <span className="font-semibold text-[#F8FAFC]">Total 5-Layer Turnkey Scope</span>
-                  <span className="font-mono font-bold text-[#EA580C] tabular-nums">
+                <div className="mt-2 flex items-center justify-between gap-3 border-t border-[#262626] pt-2.5 text-xs">
+                  <span className="font-semibold text-[#FFFFFF]">Total 5-Layer Turnkey Scope</span>
+                  <span className="font-mono font-bold text-[#D4AF5A] tabular-nums">
                     {formatCurrency(itemizedMinTotal)}–{formatCurrency(itemizedMaxTotal)}
                   </span>
                 </div>
@@ -1244,11 +1244,11 @@ export function EstimatorSection() {
             </div>
 
             {/* Magnetic "Lock In This Estimate" Launch CTA */}
-            <div className="mt-5 border-t border-white/10 pt-5">
-              <div className="mb-3.5 flex items-start gap-2 text-xs text-[#94A3B8]">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#EA580C]" aria-hidden="true" />
+            <div className="mt-5 border-t border-[#262626] pt-5">
+              <div className="mb-3.5 flex items-start gap-2 text-xs text-[#A3A3A3]">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF5A]" aria-hidden="true" />
                 <span>
-                  Includes <strong className="font-medium text-[#E2E8F0]">{estimate.warrantyTier}</strong>{' '}
+                  Includes <strong className="font-medium text-[#E5E5E5]">{estimate.warrantyTier}</strong>{' '}
                   & complimentary FLIR drone verification.
                 </span>
               </div>
@@ -1269,10 +1269,10 @@ export function EstimatorSection() {
                         ? 'transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 220ms ease'
                         : 'transform 100ms linear, background-color 220ms ease',
                   }}
-                  className={`group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-sm px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_32px_rgba(234,88,12,0.34)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8FAFC] disabled:opacity-85 ${
+                  className={`group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-sm px-5 py-3.5 text-sm font-bold shadow-[0_12px_32px_rgba(212,175,90,0.34)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF] disabled:opacity-85 ${
                     lockConfirmed
-                      ? 'bg-emerald-600 shadow-[0_12px_32px_rgba(16,185,129,0.4)]'
-                      : 'bg-[#EA580C] hover:bg-[#D94E08]'
+                      ? 'bg-emerald-600 text-white shadow-[0_12px_32px_rgba(16,185,129,0.4)]'
+                      : 'bg-[#D4AF5A] text-[#050505] hover:bg-[#E6C775]'
                   }`}
                 >
                   {/* Animated Copper Light-Sweep Sheen */}

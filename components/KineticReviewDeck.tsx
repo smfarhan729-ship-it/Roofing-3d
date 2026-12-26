@@ -117,10 +117,10 @@ export function KineticReviewDeck() {
         className={`scroll-reveal ${deckReveal.isVisible ? 'is-visible' : ''} flex flex-col justify-between gap-5 border-b border-slate-200 pb-6 sm:flex-row sm:items-end`}
       >
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-wide text-[#EA580C]">
+          <p className="text-xs font-semibold tracking-wide text-[#D4AF5A]">
             Verified Homeowner Reviews <span aria-hidden="true">·</span> 4.9 / 5.0 Across 342 Projects
           </p>
-          <h3 className="font-display mt-1.5 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
+          <h3 className="font-display mt-1.5 text-2xl font-bold tracking-tight text-[#050505] sm:text-3xl">
             Proven Performance Through Hail, Snow & High Wind
           </h3>
         </div>
@@ -131,16 +131,16 @@ export function KineticReviewDeck() {
             type="button"
             onClick={() => setAutoPlay((v) => !v)}
             aria-label={autoPlay ? 'Pause automatic review deck cycling' : 'Resume automatic review deck cycling'}
-            className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-[#EA580C] hover:text-[#0F172A] whitespace-nowrap shrink-0"
+            className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-[#D4AF5A] hover:text-[#050505] whitespace-nowrap shrink-0"
           >
             {autoPlay ? (
               <>
-                <Pause className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                <Pause className="h-3.5 w-3.5 text-[#D4AF5A]" aria-hidden="true" />
                 <span>Auto</span>
               </>
             ) : (
               <>
-                <Play className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                <Play className="h-3.5 w-3.5 text-[#D4AF5A]" aria-hidden="true" />
                 <span>Paused</span>
               </>
             )}
@@ -151,7 +151,7 @@ export function KineticReviewDeck() {
             data-testid="review-deck-prev"
             aria-label="Previous verified review"
             onClick={() => goTo(activeIdx - 1)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-slate-200 bg-white text-[#0F172A] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#EA580C] hover:text-[#EA580C] active:scale-95"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-slate-200 bg-white text-[#050505] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D4AF5A] hover:text-[#D4AF5A] active:scale-95"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -165,7 +165,7 @@ export function KineticReviewDeck() {
             data-testid="review-deck-next"
             aria-label="Next verified review"
             onClick={() => goTo(activeIdx + 1)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-slate-200 bg-white text-[#0F172A] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#EA580C] hover:text-[#EA580C] active:scale-95"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-slate-200 bg-white text-[#050505] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D4AF5A] hover:text-[#D4AF5A] active:scale-95"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -218,16 +218,16 @@ export function KineticReviewDeck() {
                   transition:
                     'transform 560ms cubic-bezier(0.16, 1, 0.3, 1), opacity 480ms cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
-                className={`absolute inset-x-0 top-0 overflow-hidden rounded-sm border bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.12)] sm:p-8 ${
+                className={`absolute inset-x-0 top-0 overflow-hidden rounded-sm border bg-white p-6 shadow-[0_24px_60px_rgba(14,14,14,0.12)] sm:p-8 ${
                   isFront
-                    ? 'border-slate-200 ring-1 ring-[#EA580C]/20'
-                    : 'cursor-pointer border-slate-200/80 hover:border-[#EA580C]/45'
+                    ? 'border-slate-200 ring-1 ring-[#D4AF5A]/20'
+                    : 'cursor-pointer border-slate-200/80 hover:border-[#D4AF5A]/45'
                 }`}
               >
                 {/* Top Copper Accent Hairline on Active Card */}
                 <div
                   aria-hidden="true"
-                  className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0F172A] via-[#EA580C] to-[#FDBA74] transition-opacity duration-300 ${
+                  className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#050505] via-[#D4AF5A] to-[#E6C775] transition-opacity duration-300 ${
                     isFront ? 'opacity-100' : 'opacity-20'
                   }`}
                 />
@@ -237,7 +237,7 @@ export function KineticReviewDeck() {
                   <div>
                     <div
                       key={isFront ? `stars-${activeIdx}` : `stars-bg-${idx}`}
-                      className="flex items-center gap-1 text-[#EA580C]"
+                      className="flex items-center gap-1 text-[#D4AF5A]"
                       aria-label={`${review.rating} out of 5 stars`}
                     >
                       {Array.from({ length: review.rating }).map((_, sIdx) => (
@@ -250,7 +250,7 @@ export function KineticReviewDeck() {
                           aria-hidden="true"
                         />
                       ))}
-                      <span className="ml-2 font-mono text-xs font-bold text-[#0F172A] tabular-nums">
+                      <span className="ml-2 font-mono text-xs font-bold text-[#050505] tabular-nums">
                         5.0
                       </span>
                     </div>
@@ -264,27 +264,27 @@ export function KineticReviewDeck() {
                   {/* Animated Property Roof Verification Stamp */}
                   <div
                     key={isFront ? `stamp-${activeIdx}` : `stamp-bg-${idx}`}
-                    className={`relative select-none rounded-sm border-2 border-[#EA580C]/75 bg-[#EA580C]/[0.06] px-3 py-1.5 text-right ${
+                    className={`relative select-none rounded-sm border-2 border-[#D4AF5A]/75 bg-[#D4AF5A]/[0.06] px-3 py-1.5 text-right ${
                       isFront && deckReveal.isVisible ? 'verification-stamp-slam' : 'opacity-40'
                     }`}
                   >
-                    <div className="flex items-center justify-end gap-1.5 text-[10px] font-bold tracking-wider text-[#EA580C]">
+                    <div className="flex items-center justify-end gap-1.5 text-[10px] font-bold tracking-wider text-[#D4AF5A]">
                       <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>VERIFIED ROOF</span>
                     </div>
-                    <p className="font-mono text-[10px] font-semibold text-[#0F172A] tabular-nums">
+                    <p className="font-mono text-[10px] font-semibold text-[#050505] tabular-nums">
                       {meta.stampCode} · {meta.inspectedYear}
                     </p>
                   </div>
                 </div>
 
                 {/* Main Homeowner Quote */}
-                <blockquote className="font-display mt-5 text-base leading-relaxed font-medium text-[#0F172A] sm:text-lg">
+                <blockquote className="font-display mt-5 text-base leading-relaxed font-medium text-[#050505] sm:text-lg">
                   “{review.quote}”
                 </blockquote>
 
                 {/* Verified Homeowner Audio/Inspection Clip Visualizer */}
-                <div className="mt-6 flex flex-col gap-3 rounded-sm border border-slate-200/90 bg-[#0F172A] px-4 py-3 text-[#F8FAFC] sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-6 flex flex-col gap-3 rounded-sm border border-slate-200/90 bg-[#050505] px-4 py-3 text-[#FFFFFF] sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
@@ -294,7 +294,7 @@ export function KineticReviewDeck() {
                         setIsClipPlaying((p) => !p);
                       }}
                       aria-label={isClipPlaying ? 'Pause inspection audio clip' : 'Play inspection audio clip'}
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EA580C] text-white shadow-[0_0_16px_rgba(234,88,12,0.45)] transition-transform duration-200 hover:scale-105 active:scale-95"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D4AF5A] text-[#050505] shadow-[0_0_16px_rgba(212,175,90,0.45)] transition-transform duration-200 hover:scale-105 active:scale-95"
                     >
                       {isFront && isClipPlaying ? (
                         <Pause className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
@@ -304,11 +304,11 @@ export function KineticReviewDeck() {
                     </button>
 
                     <div className="min-w-0">
-                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#F8FAFC]">
-                        <Volume2 className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#FFFFFF]">
+                        <Volume2 className="h-3.5 w-3.5 shrink-0 text-[#D4AF5A]" aria-hidden="true" />
                         <span className="truncate">{meta.clipTitle}</span>
                       </div>
-                      <p className="mt-0.5 font-mono text-[10px] text-[#94A3B8] tabular-nums">
+                      <p className="mt-0.5 font-mono text-[10px] text-[#A3A3A3] tabular-nums">
                         {isFront ? formatSeconds(clipElapsed) : '0:00'} /{' '}
                         {formatSeconds(meta.durationSec)} · Verified Post-Install Recording
                       </p>
@@ -331,7 +331,7 @@ export function KineticReviewDeck() {
                           } as React.CSSProperties
                         }
                         className={`w-[3px] rounded-full ${
-                          bIdx % 3 === 0 ? 'bg-[#EA580C]' : 'bg-[#FDBA74]/80'
+                          bIdx % 3 === 0 ? 'bg-[#D4AF5A]' : 'bg-[#E6C775]/80'
                         } ${isFront && isClipPlaying ? 'eq-bar-live' : 'eq-bar-paused'}`}
                       />
                     ))}
@@ -341,10 +341,10 @@ export function KineticReviewDeck() {
                 {/* Author Attribution & Quantified Outcome */}
                 <div className="mt-5 flex flex-col justify-between gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:items-center">
                   <div>
-                    <p className="font-display text-sm font-bold text-[#0F172A]">{review.author}</p>
+                    <p className="font-display text-sm font-bold text-[#050505]">{review.author}</p>
                     <p className="text-xs text-slate-500">{review.role}</p>
                   </div>
-                  <p className="text-xs font-semibold text-[#EA580C]">
+                  <p className="text-xs font-semibold text-[#D4AF5A]">
                     Measured Result: {review.outcome}
                   </p>
                 </div>
@@ -364,13 +364,13 @@ export function KineticReviewDeck() {
                   type="button"
                   onClick={() => goTo(idx)}
                   aria-label={`View review from ${review.author}`}
-                  className="group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C]"
+                  className="group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF5A]"
                 >
                   <div className="h-1 w-full overflow-hidden rounded-full bg-slate-200">
                     {isSelected ? (
                       <div
                         key={`prog-${activeIdx}-${autoPlay ? 'play' : 'pause'}-${isPausedByHover ? 'hov' : 'free'}`}
-                        className={`h-full w-full bg-[#EA580C] ${
+                        className={`h-full w-full bg-[#D4AF5A] ${
                           autoPlay && !isPausedByHover && deckReveal.isVisible
                             ? 'deck-progress-bar'
                             : ''
@@ -382,7 +382,7 @@ export function KineticReviewDeck() {
                   </div>
                   <p
                     className={`mt-1.5 truncate text-[11px] font-semibold transition-colors ${
-                      isSelected ? 'text-[#0F172A]' : 'text-slate-400 group-hover:text-slate-600'
+                      isSelected ? 'text-[#050505]' : 'text-slate-400 group-hover:text-slate-600'
                     }`}
                   >
                     0{idx + 1}. {review.author.split(' ')[0]} · {review.location.split(',')[0]}

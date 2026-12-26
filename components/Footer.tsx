@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUp, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { KingLogo } from './KingLogo';
 
 export function Footer() {
   const footerReveal = useScrollReveal<HTMLDivElement>({ threshold: 0.1, once: true });
@@ -75,12 +76,12 @@ export function Footer() {
     <footer
       ref={footerRef}
       style={{ touchAction: 'pan-y' }}
-      className="relative overflow-hidden border-t border-white/10 bg-[#070C17] pt-16 pb-6 text-[#94A3B8]"
+      className="relative overflow-hidden border-t border-[#262626] bg-[#050505] pt-16 pb-6 text-[#A3A3A3]"
     >
       {/* Subtle Top Copper Architectural Beam */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#EA580C]/65 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF5A]/65 to-transparent"
       />
 
       <div ref={footerReveal.ref} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -90,12 +91,13 @@ export function Footer() {
             style={{ transitionDelay: '0ms' }}
             className={`scroll-reveal ${footerReveal.isVisible ? 'is-visible' : ''} md:col-span-5`}
           >
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#roof-lab"
-                className="font-display text-lg font-bold tracking-tight text-[#F8FAFC] transition-colors hover:text-[#EA580C]"
+                aria-label="King of Roofing — Back to top"
+                className="transition-opacity hover:opacity-90"
               >
-                Vanguard Roofing
+                <KingLogo variant="stacked" />
               </a>
               <span className="inline-flex items-center gap-2 rounded-sm border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
                 <span className="dispatch-online-dot h-2 w-2 rounded-full bg-emerald-400" />
@@ -103,7 +105,7 @@ export function Footer() {
               </span>
             </div>
 
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#94A3B8]">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#A3A3A3]">
               Architectural residential and commercial roof engineering. Built with verified
               five-layer waterproofing, custom metalwork, and transferable 25-year workmanship
               protection.
@@ -115,30 +117,30 @@ export function Footer() {
             style={{ transitionDelay: '90ms' }}
             className={`scroll-reveal ${footerReveal.isVisible ? 'is-visible' : ''} md:col-span-3`}
           >
-            <h3 className="text-xs font-semibold tracking-wide text-[#F8FAFC]">Navigation</h3>
+            <h3 className="text-xs font-semibold tracking-wide text-[#FFFFFF]">Navigation</h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <a href="#roof-lab" className="transition-colors hover:text-[#F8FAFC]">
+                <a href="#roof-lab" className="transition-colors hover:text-[#FFFFFF]">
                   3D Roof Lab
                 </a>
               </li>
               <li>
-                <a href="#services" className="transition-colors hover:text-[#F8FAFC]">
+                <a href="#services" className="transition-colors hover:text-[#FFFFFF]">
                   Roofing Services
                 </a>
               </li>
               <li>
-                <a href="#estimator" className="transition-colors hover:text-[#F8FAFC]">
+                <a href="#estimator" className="transition-colors hover:text-[#FFFFFF]">
                   Instant Estimator
                 </a>
               </li>
               <li>
-                <a href="#projects" className="transition-colors hover:text-[#F8FAFC]">
+                <a href="#projects" className="transition-colors hover:text-[#FFFFFF]">
                   Before & After Projects
                 </a>
               </li>
               <li>
-                <a href="#inspection" className="transition-colors hover:text-[#F8FAFC]">
+                <a href="#inspection" className="transition-colors hover:text-[#FFFFFF]">
                   Free Inspection
                 </a>
               </li>
@@ -150,25 +152,25 @@ export function Footer() {
             style={{ transitionDelay: '180ms' }}
             className={`scroll-reveal ${footerReveal.isVisible ? 'is-visible' : ''} md:col-span-4`}
           >
-            <h3 className="text-xs font-semibold tracking-wide text-[#F8FAFC]">
+            <h3 className="text-xs font-semibold tracking-wide text-[#FFFFFF]">
               Dispatch & Headquarters
             </h3>
             <ul className="mt-3 space-y-2.5 text-sm">
               <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-[#D4AF5A]" aria-hidden="true" />
                 <a
                   href="tel:+18005550194"
-                  className="font-mono text-[#F8FAFC] tabular-nums transition-colors hover:text-[#EA580C]"
+                  className="font-mono text-[#FFFFFF] tabular-nums transition-colors hover:text-[#D4AF5A]"
                 >
                   (800) 555-0194 · 24/7 Emergency
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#EA580C]" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF5A]" aria-hidden="true" />
                 <span>1420 Industrial Ridge Blvd, Suite 200, Denver, CO 80202</span>
               </li>
               <li className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#EA580C]" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#D4AF5A]" aria-hidden="true" />
                 <span>Licensed, Bonded & $5M Insured · License #CO-RFG-88412</span>
               </li>
             </ul>
@@ -176,9 +178,9 @@ export function Footer() {
         </div>
 
         {/* Legal Strip + Magnetic Spring-Animated Back to Roof Lab Button */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#262626] pt-6 text-xs sm:flex-row sm:items-center">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
-            <p>© {new Date().getFullYear()} Vanguard Roofing Systems LLC. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} King of Roofing LLC. All rights reserved.</p>
             <p className="text-slate-500">
               GAF Master Elite · Owens Corning Platinum Preferred · NRCA Member
             </p>
@@ -197,11 +199,11 @@ export function Footer() {
                   ? 'transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 200ms ease, color 200ms ease'
                   : 'transform 110ms linear, border-color 200ms ease, color 200ms ease',
             }}
-            className="group inline-flex items-center gap-2.5 rounded-sm border border-[#EA580C]/45 bg-[#EA580C]/10 px-4 py-2.5 text-xs font-bold tracking-wide text-[#F8FAFC] shadow-[0_8px_24px_rgba(234,88,12,0.16)] hover:border-[#EA580C] hover:bg-[#EA580C] hover:text-white active:scale-95 whitespace-nowrap shrink-0"
+            className="group inline-flex items-center gap-2.5 rounded-sm border border-[#D4AF5A]/45 bg-[#D4AF5A]/10 px-4 py-2.5 text-xs font-bold tracking-wide text-[#FFFFFF] shadow-[0_8px_24px_rgba(212,175,90,0.16)] hover:border-[#D4AF5A] hover:bg-[#D4AF5A] hover:text-[#050505] active:scale-95 whitespace-nowrap shrink-0"
           >
             <span>Back to Roof Lab</span>
             <ArrowUp
-              className="h-3.5 w-3.5 text-[#FDBA74] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-white"
+              className="h-3.5 w-3.5 text-[#E6C775] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-white"
               aria-hidden="true"
             />
           </button>
@@ -216,9 +218,9 @@ export function Footer() {
         <div
           ref={wordmarkRef}
           style={{
-            fontSize: 'clamp(2.35rem, 9.4vw, 10.2rem)',
+            fontSize: 'clamp(2.25rem, 9.2vw, 10rem)',
             backgroundImage:
-              'linear-gradient(105deg, rgba(148,163,184,0.14) 0%, rgba(148,163,184,0.22) 34%, rgba(234,88,12,0.88) 48%, rgba(253,186,116,0.95) 52%, rgba(234,88,12,0.75) 56%, rgba(148,163,184,0.18) 70%, rgba(148,163,184,0.12) 100%)',
+              'linear-gradient(105deg, rgba(163,163,163,0.14) 0%, rgba(163,163,163,0.22) 34%, rgba(212,175,90,0.92) 48%, rgba(230,199,117,0.98) 52%, rgba(212,175,90,0.78) 56%, rgba(163,163,163,0.18) 70%, rgba(163,163,163,0.12) 100%)',
             backgroundSize: '240% 100%',
             backgroundPosition: '100% 50%',
             WebkitBackgroundClip: 'text',
@@ -226,9 +228,9 @@ export function Footer() {
             color: 'transparent',
             willChange: 'transform, background-position',
           }}
-          className="font-display mx-auto leading-[0.88] font-black tracking-[-0.045em] whitespace-nowrap px-2"
+          className="font-display mx-auto leading-[0.88] font-black tracking-[-0.04em] whitespace-nowrap px-2"
         >
-          VANGUARD ROOFING
+          KING OF ROOFING
         </div>
       </div>
     </footer>

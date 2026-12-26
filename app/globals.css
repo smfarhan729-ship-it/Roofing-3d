@@ -9,15 +9,15 @@
 
 @layer base {
   html {
-    background-color: #0F172A;
-    color: #F8FAFC;
+    background-color: #050505;
+    color: #FFFFFF;
     scroll-behavior: auto;
   }
 
   body {
     font-family: var(--font-dm-sans), system-ui, sans-serif;
-    background-color: #0F172A;
-    color: #F8FAFC;
+    background-color: #050505;
+    color: #FFFFFF;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -59,7 +59,7 @@ input[type="range"].arch-slider {
 input[type="range"].arch-slider::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 2px;
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(163, 163, 163, 0.35);
 }
 
 input[type="range"].arch-slider::-webkit-slider-thumb {
@@ -68,10 +68,10 @@ input[type="range"].arch-slider::-webkit-slider-thumb {
   height: 18px;
   width: 18px;
   border-radius: 9999px;
-  background: #EA580C;
-  border: 2px solid #F8FAFC;
+  background: #D4AF5A;
+  border: 2px solid #FFFFFF;
   margin-top: -7px;
-  box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.55);
+  box-shadow: 0 0 0 0 rgba(212, 175, 90, 0.55);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
 }
 
@@ -85,15 +85,15 @@ input[type="range"].arch-slider:focus-visible::-webkit-slider-thumb {
 input[type="range"].arch-slider::-moz-range-track {
   height: 4px;
   border-radius: 2px;
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(163, 163, 163, 0.35);
 }
 
 input[type="range"].arch-slider::-moz-range-thumb {
   height: 18px;
   width: 18px;
   border-radius: 9999px;
-  background: #EA580C;
-  border: 2px solid #F8FAFC;
+  background: #D4AF5A;
+  border: 2px solid #FFFFFF;
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
 }
 
@@ -151,22 +151,22 @@ input[type="range"].arch-slider:focus-visible::-moz-range-thumb {
 
 @keyframes copperThumbPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.65);
+    box-shadow: 0 0 0 0 rgba(212, 175, 90, 0.65);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(234, 88, 12, 0);
+    box-shadow: 0 0 0 10px rgba(212, 175, 90, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0);
+    box-shadow: 0 0 0 0 rgba(212, 175, 90, 0);
   }
 }
 
 @keyframes cardCopperSelect {
   0% {
-    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.45);
+    box-shadow: 0 0 0 0 rgba(212, 175, 90, 0.45);
   }
   100% {
-    box-shadow: 0 0 0 6px rgba(234, 88, 12, 0);
+    box-shadow: 0 0 0 6px rgba(212, 175, 90, 0);
   }
 }
 
@@ -631,10 +631,10 @@ input[type="range"].arch-slider:focus-visible::-moz-range-thumb {
     from 0deg,
     transparent 0deg,
     transparent 215deg,
-    rgba(234, 88, 12, 0.45) 260deg,
-    #ea580c 300deg,
-    #fdba74 328deg,
-    #ea580c 348deg,
+    rgba(212, 175, 90, 0.45) 260deg,
+    #D4AF5A 300deg,
+    #E6C775 328deg,
+    #D4AF5A 348deg,
     transparent 360deg
   );
   will-change: transform;
